@@ -1,0 +1,8 @@
+{
+  "name": "chorus-tools",
+  "private": true,
+  "type": "module",
+  "description": "Checks for the Chorus game. The game itself needs no build and no install.",
+  "scripts": { "test": "node check-game.mjs", "clips": "node check-clips.mjs" },
+  "devDependencies": { "playwright": "1.63.0" }
+}
