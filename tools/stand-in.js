@@ -29,6 +29,7 @@ window.YT = {Player: class {
     if (window.__refuse) return setTimeout(() => this.o.events.onError({data: 150}), 50);
     if (window.__black) return;                                  // __black: it takes the tap and then nothing happens
     if (!this.loaded || window.__late > 0) { window.__late--; this.set(3); return this.o.events.onAutoplayBlocked(); }     // __late: how many taps come too late for sound
+    if (window.__ad) { const at = this.base, ms = window.__ad; window.__ad = 0; this.set(-1); this.base = 0; this.since = performance.now(); return setTimeout(() => { this.base = at; this.since = 0; this.playVideo(); }, ms); }     // __ad: a real ad, whose own time runs while the song waits
     const wait = window.__advert || 60; this.set(3);              // __advert: how long an ad or a slow start holds things up
     setTimeout(() => { this.since = performance.now(); this.set(1); }, wait);
   }

@@ -68,6 +68,12 @@ const tests = {
     await p.evaluate(() => { window.__late = 0; window.__lowpower = true; }); await tap(p, "[data-do=reload]"); const t0 = Date.now(); await clip(p, "ready"); ok("a phone that won't start silently still loads the song, and soon", await p.evaluate(() => __yt.loaded) && Date.now() - t0 < 2500, Date.now() - t0); await tap(p, "#play"); await clip(p, "on"); ok("and one tap is enough there", true);
     return p;
   },
+  async "an ad before the song"() {
+    const p = await open(); await start(p, {clip: 10}); await clip(p, "ready"); await p.evaluate(() => { __chorus.G.cfg.clip = 2; window.__ad = 7500; }); await p.click("#play");
+    await p.waitForFunction(() => /playing an ad/.test(document.querySelector("#say").textContent)); await p.waitForTimeout(6300); ok("it still says it's an ad, not that something is wrong", await p.evaluate(() => /playing an ad/.test(document.querySelector("#say").textContent) && !document.querySelector("[data-do=reload]")));
+    await clip(p, "on"); ok("then the song starts where it should", await p.evaluate(() => Math.abs(__yt.getCurrentTime() - __chorus.SONGS.find(s => s.yt === __chorus.G.cur).clipStart) < 1 && __chorus.clip.heard < 1 && !document.querySelector("#say").textContent)); await clip(p, "done"); ok("and the ad didn't eat the clip", await p.evaluate(() => Math.abs(__yt.calls.at(-1)[2] - __chorus.SONGS.find(s => s.yt === __chorus.G.cur).clipStart - 2) < .5));
+    return p;
+  },
   async "a black video"() {
     const p = await open(); await start(p, {clip: 10}); await clip(p, "ready"); await p.evaluate(() => { window.__black = true; }); await p.click("#play");
     await p.waitForFunction(() => /Not playing/.test(document.querySelector("#say").textContent), null, {timeout: 8000}); ok("it offers help", await p.locator("[data-do=reload]").isVisible() && await p.locator("[data-do=outside]").isVisible());

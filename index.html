@@ -162,6 +162,7 @@ a:hover{text-decoration-thickness:2px}
 .links{display:flex;flex-wrap:wrap;gap:0 1.4rem;justify-content:space-between}
 .say{background:#8f1226;border-radius:8px;padding:.5rem .8rem;line-height:1.3}
 .say:empty{display:none}
+.say:has(.calm){background:none;padding:0;color:var(--soft)}
 .say .links{justify-content:flex-start}
 .step{display:grid;gap:.8rem}
 .step h3{font-size:1.85rem}
@@ -776,7 +777,8 @@ function cue(){ // get the next song ready in a new player
 function start(){
   const t=++clip.t; Object.assign(clip,{state:"start",heard:0,time:-1,moved:0,sought:false}); say(""); paint();   // the video has to be on screen before it is asked to play
   player.play(song().clipStart,clip.again);
-  setTimeout(()=>{if(clip.t===t&&clip.state==="start")stuck()},6000);
+  const look=()=>{if(clip.t===t&&clip.state==="start"){if(performance.now()-clip.advert<2500)setTimeout(look,3000);else stuck()}};
+  clip.advert=-9999; setTimeout(look,6000);
 }
 function stop(){
   if(clip.state!=="start"&&clip.state!=="on")return;
@@ -803,6 +805,9 @@ function fromPlayer(m){
   if(m.type!=="tick")return;
   // The count follows the song itself, not the tap: an ad or a slow start never eats into the clip.
   const moving=m.state===1&&clip.time>=0&&m.time>clip.time&&m.time-clip.time<2;
+  if(s==="start"&&m.state!==1&&clip.time>0&&m.time>clip.time&&m.time-clip.time<2){ // the time runs but it isn't the song: an ad. The song follows by itself
+    if(now-clip.advert>2500)say(`<p class="calm">YouTube is playing an ad first. The song is next.</p>`); clip.advert=now;
+  }
   if(m.time!==clip.time){if(moving)clip.moved=now;clip.time=m.time}
   if(m.state===1&&now-clip.moved<700){
     if(s==="start"){
