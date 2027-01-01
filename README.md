@@ -38,7 +38,9 @@ Keep the `referrer` line in `<head>`: without it YouTube shows error 153. The tw
 
 ## How a clip plays
 
-Every song gets its own new YouTube player, and the old one is taken away. One player used for the whole game is less code, but on a real phone the second song came up black. If a video still doesn't start within six seconds, the game offers to load it again or open it on YouTube. Some music labels refuse to play on `127.0.0.1`, so use `localhost` when trying changes.
+Every song gets its own new YouTube player, and it is loaded before anyone taps Play: it runs silently for a moment under the cover, then waits, paused. That matters on an iPhone. Safari only allows sound when a video starts right as you tap, so a song that still had to be fetched after the tap was sometimes blocked and stayed black. If a browser still says no, the cover comes back and says "Tap once more". After a second no, the game offers to load the song again or open it on YouTube.
+
+Each clip starts a second or two before the best known part of the song, usually the chorus. The start is `clipStart` in the `SONGS` list, in seconds. Some music labels refuse to play on `127.0.0.1`, so use `localhost` when trying changes.
 
 ## Checks
 

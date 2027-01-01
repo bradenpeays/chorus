@@ -50,13 +50,22 @@ const tests = {
     for (let n = 1; n <= 6; n++) {
       await clip(p, "ready"); ok(`song ${n}: nothing to place until it has played`, await p.locator(".slot").count() === 0);
       ok(`song ${n}: the answer isn't on the page`, await p.evaluate(() => { const s = __chorus.SONGS.find(s => s.yt === __chorus.G.cur), t = document.querySelector("#song").innerText; return !t.includes(s.title) && !t.includes(s.artist); }));
-      await tap(p, "#play"); await clip(p, "on");
+      ok(`song ${n}: loaded, silent and waiting`, await p.evaluate(() => __yt.loaded && __yt.muted && __yt.state === 2 && !__yt.calls.length));
+      await tap(p, "#play"); await clip(p, "on"); ok(`song ${n}: with sound`, await p.evaluate(() => !__yt.muted));
       ok(`song ${n}: the video is on screen`, await p.evaluate(() => { const b = document.querySelector("#yt iframe").getBoundingClientRect(); return getComputedStyle(document.querySelector("#yt")).opacity === "1" && b.height >= 199 && document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2).tagName === "IFRAME"; }));
       await clip(p, "done"); const r = await p.evaluate(() => { const s = __chorus.SONGS.find(s => s.yt === __chorus.G.cur), c = __yt.calls.find(c => c[0] === "play"); return {made: __made.length, last: __made.at(-1), cur: s.yt, played: c[1], off: c[2] - s.clipStart, frames: document.querySelectorAll("#yt iframe").length}; });
       heard.push(r.cur); ok(`song ${n}: a new player, and only one`, r.made === n && r.frames === 1 && r.last === r.cur && r.played === r.cur && Math.abs(r.off) < .5, JSON.stringify(r));
       await slot(p, 0); await answer(p);
     }
     ok("six different songs", new Set(heard).size === 6);
+    return p;
+  },
+  async "a tap that comes too late"() { // what Safari does when a song is slow: this is what made the second video black
+    const p = await open({w: 390, h: 844, touch: true}); await start(p, {clip: 10}); await clip(p, "ready"); await p.evaluate(() => { window.__late = 1; }); await tap(p, "#play");
+    await p.waitForFunction(() => document.querySelector("#cover-big").textContent === "Tap once more"); ok("the cover is back, not a dead video", await p.evaluate(() => { const b = document.querySelector("#play").getBoundingClientRect(); return !!document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2).closest("#play"); }));
+    await tap(p, "#play"); await clip(p, "on"); ok("the second tap plays it from the right second", await p.evaluate(() => Math.abs(__yt.getCurrentTime() - __chorus.SONGS.find(s => s.yt === __chorus.G.cur).clipStart) < 1 && !__yt.muted)); await tap(p, "[data-do=stop]"); ok("and the cover goes back to normal", await p.locator("#cover-big").textContent() === "Play again");
+    await tap(p, "#swap"); await clip(p, "ready"); await p.evaluate(() => { window.__late = 9; }); await tap(p, "#play"); await p.waitForFunction(() => __chorus.clip.again); await tap(p, "#play"); await p.waitForFunction(() => /Not playing/.test(document.querySelector("#say").textContent)); ok("after two it shows the way out", await p.locator("[data-do=outside]").isVisible());
+    await p.evaluate(() => { window.__late = 0; window.__lowpower = true; }); await tap(p, "[data-do=reload]"); const t0 = Date.now(); await clip(p, "ready"); ok("a phone that won't start silently still loads the song, and soon", await p.evaluate(() => __yt.loaded) && Date.now() - t0 < 2500, Date.now() - t0); await tap(p, "#play"); await clip(p, "on"); ok("and one tap is enough there", true);
     return p;
   },
   async "a black video"() {
