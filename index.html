@@ -6,10 +6,10 @@
 <!-- Keep this line. Without a referrer YouTube refuses to play inside the page (error 153). -->
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Chorus: the Christian music timeline game</title>
-<meta name="description" content="Hear a few seconds of a song, then place it in time. A Christian music game for a room full of people.">
+<meta name="description" content="Hear a few seconds of a song, then guess when it came out. A Christian music game for a room full of people.">
 <meta name="theme-color" content="#173f9a">
 <meta property="og:title" content="Chorus">
-<meta property="og:description" content="Hear a few seconds of a song, then place it in time. A Christian music game for a room full of people.">
+<meta property="og:description" content="Hear a few seconds of a song, then guess when it came out. A Christian music game for a room full of people.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bradenpeays.github.io/chorus/">
 <meta property="og:image" content="https://bradenpeays.github.io/chorus/share.png">
@@ -85,151 +85,124 @@ a:hover{text-decoration-thickness:2px}
 .pane.lit svg.glass{animation:fill .9s var(--ease)}
 @keyframes fill{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
 
-/* ---------- Setup ---------- */
-.wrap{max-width:76rem;margin:0 auto;padding:max(1.1rem,env(safe-area-inset-top)) max(1.1rem,env(safe-area-inset-right)) max(1.4rem,env(safe-area-inset-bottom)) max(1.1rem,env(safe-area-inset-left))}
-.setup{display:grid;gap:1.6rem}
+@media (min-width:860px){html{font-size:clamp(16px,min(1.35vw,2.5vh),26px)}}
+/* ---------- Start ---------- */
+.wrap{max-width:64rem;margin:0 auto;padding:max(1.1rem,env(safe-area-inset-top)) max(1.1rem,env(safe-area-inset-right)) max(1.4rem,env(safe-area-inset-bottom)) max(1.1rem,env(safe-area-inset-left))}
+.setup{display:grid;gap:1.4rem}
 .setup h1{font-size:clamp(4.2rem,11vw,6rem);margin-left:-.04em}
-.setup .tag{font-size:1.25rem;color:var(--soft);margin-top:.35rem;max-width:30ch}
-.setup form{display:grid;gap:1.7rem;min-width:0}
+.setup .tag{font-size:1.25rem;color:var(--soft);margin-top:.35rem}
+.setup form{display:grid;gap:1.4rem;min-width:0}
 .group{min-width:0}
-.group legend,.group>h2{font:700 1.6rem/1 var(--display);padding:0;margin-bottom:.7rem}
-.teams{display:grid;gap:.5rem}
-.teams li{display:flex;align-items:center;gap:.4rem}
-.teams input{flex:1;min-width:0;height:48px;border-radius:8px;border:2px solid var(--line);background:var(--deep);padding:0 .8rem;font-size:1.0625rem;font-weight:600;caret-color:#ffb52e}
-.icon-btn{width:48px;height:48px;display:grid;place-items:center;border-radius:8px;color:var(--soft);flex:none}
-.icon-btn:hover{background:var(--wash);color:#fff}
-.seg{display:flex;flex-wrap:wrap;gap:.5rem}
-.seg label{position:relative;display:block}
+.group legend{font:700 1.6rem/1 var(--display);padding:0;margin-bottom:.7rem}
+.seg{display:flex;gap:.4rem}
+.seg label{position:relative;flex:1 1 0;max-width:5.5rem}
 .seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
-.seg span{display:flex;align-items:center;justify-content:center;gap:.45em;min-height:48px;min-width:54px;padding:.35em .9em;border:2px solid var(--line);border-radius:10px;font-weight:700;background:var(--deep);line-height:1.1}
-.seg .tick{display:none}
+.seg span{display:grid;place-items:center;min-height:54px;border:2px solid var(--line);border-radius:10px;font-weight:700;font-size:1.15rem;background:var(--deep)}
 .seg input:checked+span{background:#fff;color:#0a1a52;border-color:#fff}
-.seg input:checked+span .tick{display:block}
 .seg input:focus-visible+span{outline:3px solid #ffd985;outline-offset:3px}
-.seg.tall{display:grid;gap:.5rem;grid-template-columns:1fr 1fr}
-.seg.tall label{display:flex}
-.seg.tall span{flex:1;display:block;padding:.75em .9em;font-weight:500;line-height:1.3;color:var(--soft)}
-.seg.tall span b{display:block;font-weight:700;color:#fff;font-size:1.1rem}
-.seg.tall input:checked+span,.seg.tall input:checked+span b{color:#0a1a52}
-.note{color:var(--soft);margin-top:.6rem;max-width:62ch}
-.opts{border-top:2px solid var(--wash);border-bottom:2px solid var(--wash)}
+.note{color:var(--soft);margin-top:.6rem;max-width:52ch}
+.btn.main{font-size:1.3rem;min-height:62px;width:100%}
+.how{counter-reset:s;display:grid;gap:.5rem}
+.how li{counter-increment:s;padding-left:1.8rem;position:relative}
+.how li::before{content:counter(s);position:absolute;left:0;font:700 1.3rem/1.1 var(--display);color:#ffc95c;font-feature-settings:"lnum"}
+.opts{border-top:2px solid var(--wash)}
 .opts summary{min-height:56px;display:flex;align-items:center;gap:.5em;font-weight:700;cursor:pointer;list-style:none}
 .opts summary::-webkit-details-marker{display:none}
 .opts summary .ico{transition:transform .25s var(--ease)}
 .opts[open] summary .ico{transform:rotate(90deg)}
-.opts>div{display:grid;gap:1.6rem;padding:.5rem 0 1.5rem}
-.level{display:grid;gap:.4rem;margin-top:.7rem}
-.level>b{font-weight:700}
-.start{display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:center}
-.start .btn.main{font-size:1.2rem;min-height:58px;padding-inline:1.6em}
-.how{display:grid;gap:.9rem}
-.how h2{font-size:1.6rem}
-.how ol{counter-reset:s;display:grid;gap:.55rem;max-width:62ch}
-.how ol li{counter-increment:s;padding-left:1.8rem;position:relative}
-.how ol li::before{content:counter(s);position:absolute;left:0;font:700 1.3rem/1.1 var(--display);color:#ffc95c;font-feature-settings:"lnum"}
-.preview{min-width:0}
-@media (max-width:859px){
-  .preview .window{gap:5px}
-  .preview .lancet{--l:3px;max-width:7.5rem}
-  .preview .panes{grid-auto-rows:15px}
-  .preview .lancet h3,.preview .pane b,.preview .pane small{display:none}
-}
+.opts>div{display:grid;gap:1.6rem;padding:.5rem 0 1rem}
+.names{display:grid;gap:.5rem}
+.names input{width:100%;height:50px;border-radius:8px;border:2px solid var(--line);background:var(--deep);padding:0 .8rem;font-size:1.0625rem;font-weight:600;caret-color:#ffb52e}
+.wide{display:none}
+.preview .window{gap:5px;justify-content:flex-start}
+.preview .lancet{--l:3px;max-width:4.6rem}
+.preview .panes{grid-auto-rows:9px}
+.preview .lancet h3,.preview .pane b,.preview .pane small{display:none}
+.preview .pane{min-height:0}
 @media (min-width:860px){
-  .setup{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:3.5rem;align-items:start;padding-top:1rem}
-  .preview{grid-column:2;grid-row:1/span 3;position:sticky;top:1.5rem}
-  .preview .panes{grid-auto-rows:clamp(26px,5.3vh,46px)}
-  .preview .lancet h3{font-size:clamp(.9rem,1.3vw,1.2rem)}
-  .preview .pane b{font-size:1.3rem}
-  .preview .pane small{display:none}
-  .preview .lancet .pane{justify-content:center}
+  .setup{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:4rem;align-content:start}
+  .preview{grid-column:2;grid-row:1/span 2}
+  .preview .window{justify-content:center;gap:8px}
+  .preview .lancet{--l:4px;max-width:12rem}
+  .preview .panes{grid-auto-rows:clamp(18px,4.6vh,40px)}
 }
+@media (hover:hover) and (min-width:860px){.wide{display:inline-flex}}
+@media (min-width:860px){.wrap{padding-top:max(1.5rem,6vh)}}
 
 /* ---------- A turn ---------- */
-.bar{display:flex;align-items:center;gap:.5rem;margin-bottom:.9rem}
-.bar .word{font:700 1.9rem/1 var(--display);margin-right:auto;color:var(--soft)}
-.bar .btn{min-height:44px;padding:.4em .8em;font-size:1rem}
+.song{display:grid;gap:1.1rem}
+.song-head{display:flex;align-items:center;gap:.2rem .9rem}
+.song-head h2{font-size:clamp(2.5rem,9vw,3.4rem);margin-right:auto;overflow-wrap:anywhere}
+.song-head p{color:var(--soft);font-weight:600;white-space:nowrap}
 .tok{display:inline-flex;gap:.28em;vertical-align:middle}
 .tok i{width:.95em;height:.95em;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ffe6ae 0 18%,#ffc95c 42%,#ee8f06);box-shadow:0 0 0 .14em var(--lead)}
-.song{display:grid;gap:1.1rem}
-.song-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem .9rem}
-.song-head h2{font-size:clamp(2.5rem,9vw,3.6rem)}
-.song-head p{color:var(--soft)}
-.screen{background:var(--lead);padding:5px;border-radius:8px}
-.screen .box{position:relative;width:100%;aspect-ratio:16/9;min-height:200px;background:#000}
-.screen iframe,.screen #yt{position:absolute;inset:0;width:100%;height:100%;border:0}
-@media (max-width:420px){.screen .box{aspect-ratio:auto;height:200px}}
-.screen .cover{display:none}
-.screen.shy .box{background:var(--deep)}
-.screen.shy iframe{visibility:hidden}
-.screen.shy .cover{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:1rem 1.4rem;color:var(--soft)}
-.screen.shy .cover b{display:block;font:700 clamp(1.8rem,7vw,2.6rem)/1.05 var(--display);color:#fff;margin-bottom:.25em}
-.playrow{display:flex;gap:.5rem}
-.play{position:relative;flex:1;min-height:68px;border-radius:12px;background:#ffb52e;color:#2a1500;font-weight:800;font-size:1.35rem;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:.5em;isolation:isolate}
-.play:hover{background:#ffc95c}
-.play.quiet{background:var(--wash);color:#fff;min-height:56px;font-size:1.1rem;border:2px solid var(--line)}
-.play.quiet i{background:var(--ground-hi)}
-.play i{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0);z-index:-1}
-.play .ico{fill:currentColor;stroke:none}
-.more{min-height:68px;min-width:84px;flex-direction:column;gap:0;font-size:1rem}
-.say{min-height:1.45em;color:var(--soft)}
-.say:empty{min-height:0}
-.say.warn{color:#fff;background:#8f1226;border-radius:8px;padding:.6rem .8rem}
-.keys{color:var(--soft);font-size:.95rem;display:none}
-kbd{font:700 .9em var(--body);background:var(--deep);border:1.5px solid var(--line);border-radius:5px;padding:.05em .4em}
-.peek{position:relative;overflow:hidden;display:flex;align-items:center;gap:.9rem;padding:.7rem .9rem;border:5px solid var(--lead);border-radius:8px;color:var(--ink)}
-.peek svg{position:absolute;inset:0;width:100%;height:100%}
-.peek>*{position:relative}
-.peek b{font:700 2.6rem/1 var(--display);font-feature-settings:"lnum","tnum"}
-.peek span{font-weight:700;line-height:1.2;min-width:0;overflow-wrap:anywhere}
-.peek span em{display:block;font-style:normal;font-weight:500}
-.step{display:grid;gap:.7rem}
-.step h3{font-size:1.75rem}
+.screen{background:var(--lead);padding:5px;border-radius:10px}
+.box{position:relative;width:100%;height:max(200px,min(56.25vw,20rem));background:#000;border-radius:5px;overflow:hidden}
+.box iframe,#yt{position:absolute;inset:0;width:100%;height:100%;border:0}
+#yt{opacity:0;pointer-events:none}
+.box.show #yt{opacity:1;pointer-events:auto}
+.cover{position:absolute;inset:0;width:100%;display:grid;place-content:center;justify-items:center;gap:.5rem;padding:1rem;text-align:center;background:#ffb52e;color:#2a1500}
+.cover:hover:not(:disabled){background:#ffc95c}
+.box.show .cover{display:none}
+.cover svg{width:4.4rem;height:4.4rem;fill:currentColor}
+.cover b{font:700 2.3rem/1 var(--display)}
+.cover span{font-weight:600;max-width:26ch;line-height:1.3}
+.cover:disabled{cursor:default;background:var(--deep);color:#fff}
+.cover:disabled svg{display:none}
+.cover.again{background:var(--deep);color:#fff}
+.cover.again:hover{background:var(--wash)}
+.cover.again svg{width:2.6rem;height:2.6rem}
+.cover.again b{font-size:1.7rem}
+.cover:focus-visible{outline-offset:-6px}
+.run{display:flex;align-items:center;gap:.8rem;min-height:48px}
+.run>i{flex:1;height:10px;border-radius:5px;background:var(--deep);overflow:hidden}
+.run>i::before{content:"";display:block;height:100%;background:#ffb52e;border-radius:5px;transform-origin:left;transform:scaleX(var(--p,0))}
+.link{min-height:48px;display:inline-flex;align-items:center;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-align:left}
+.link:hover{text-decoration-thickness:2px}
+.links{display:flex;flex-wrap:wrap;gap:0 1.4rem;justify-content:space-between}
+.say{background:#8f1226;border-radius:8px;padding:.5rem .8rem;line-height:1.3}
+.say:empty{display:none}
+.say .links{justify-content:flex-start}
+.step{display:grid;gap:.8rem}
+.step h3{font-size:1.85rem}
 .strip{display:flex;flex-wrap:wrap;gap:4px;background:var(--lead);padding:5px;border-radius:8px}
-.strip .pane{flex:1 1 60px;min-height:66px;align-content:center;text-align:center;padding:.3rem .25rem}
+.strip .pane{flex:1 1 60px;min-height:72px;align-content:center;text-align:center;padding:.3rem .25rem}
 .strip .pane b{font-size:1.6rem}
 .strip .pane small{display:none}
-.slot{flex:1 0 44px;max-width:72px;min-height:66px;border-radius:4px;background:var(--deep);border:2px dashed var(--line);color:#fff;display:grid;place-items:center;font-weight:700;line-height:1;transition:background .15s;overflow:hidden;padding:0 2px}
-.slot:hover:not(:disabled){background:var(--wash);border-style:solid}
-.slot.mine{background:#fff;color:#0a1a52;border:2px solid #fff;flex-grow:1.6;max-width:11rem}
-.slot.rival{background:#8f1226;border:2px solid #ffc0cb;flex-grow:1.6;max-width:11rem}
-.slot b{font:700 1.7rem/1 var(--display)}
-.slot small{font-size:.75rem;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot{flex:1 0 44px;min-height:72px;border-radius:4px;background:var(--deep);border:2px dashed #a9c3ff;color:#fff;display:grid;place-items:center;font-weight:700;line-height:1.05;transition:background .15s;overflow:hidden;padding:0 2px}
+.slot.edge{flex-basis:4.1rem}
+.slot:hover:not(:disabled,.mine,.rival){background:var(--wash);border-style:solid}
+.slot.mine{background:#fff;color:#0a1a52;border:2px solid #fff}
+.slot.rival{background:#8f1226;border:2px solid #ffc0cb}
+.slot small{font-size:.8rem;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .slot:disabled{cursor:default}
-.where{font-weight:700;font-size:1.15rem;min-height:1.45em}
+.strip.first .slot{flex-grow:3;font-size:1.2rem}
 .who{display:flex;flex-wrap:wrap;gap:.45rem}
-.who button{min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--deep);font-weight:700;padding:.3em .8em;line-height:1.1;display:inline-flex;align-items:center;gap:.55em}
+.who button{min-height:50px;border-radius:10px;border:2px solid var(--line);background:var(--deep);font-weight:700;padding:.3em .9em;line-height:1.1;display:inline-flex;align-items:center;gap:.55em}
 .who button:hover{background:var(--wash)}
 .who button[aria-pressed=true]{background:#fff;color:#0a1a52;border-color:#fff}
-.next{display:flex;flex-wrap:wrap;gap:.6rem}
-.next .btn{flex:1 1 12rem;min-height:56px}
-.next .btn.main{font-size:1.2rem}
-.small{display:flex;flex-wrap:wrap;gap:.1rem 1.2rem}
-.small a,.small button{min-height:44px;display:inline-flex;align-items:center;gap:.4em;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
-.small a:hover,.small button:hover{text-decoration-thickness:2px}
-.tally{display:grid;background:var(--lead);border-radius:8px;padding:5px;gap:4px}
-.tally li{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .8rem;background:#173f9a;border-radius:4px;padding:.5rem .7rem;min-height:48px}
-.tally li.now{background:#2b62d0}
-.tally b{font-weight:700;margin-right:auto}
-.tally .btn{min-height:44px;padding:.3em .8em;font-size:1rem}
-.big .yr{font:700 clamp(5rem,24vw,8rem)/.85 var(--display);font-feature-settings:"lnum","tnum"}
-.big h3{font-size:clamp(2.1rem,7vw,3.1rem);margin-top:.25em}
-.big .by{font-size:1.2rem;color:var(--soft);margin-top:.25rem}
-.verdict{font:700 1.75rem/1.1 var(--display);color:#ffc95c}
+.left,.right{display:grid;gap:.5rem;min-width:0;align-content:start}
+.right{gap:1.3rem}
+.big .yr{font:700 clamp(6rem,30vw,11rem)/.85 var(--display);font-feature-settings:"lnum","tnum"}
+.big h3{font-size:clamp(2.2rem,8vw,3.4rem);margin-top:.25em}
+.big .by{font-size:1.25rem;color:var(--soft);margin-top:.3rem}
+.verdict{font:700 clamp(1.8rem,7vw,2.4rem)/1.1 var(--display);color:#ffc95c}
+.verdict.no{color:#ffc0cb}
 @media (min-width:860px){
-  .song{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:2.6rem;align-items:start}
+  .song:not(.rev){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:2.6rem;align-items:start}
   .song-head{grid-column:1/-1}
-  .left{display:grid;gap:.9rem}
-  .right{display:grid;gap:1.5rem}
-  .strip{flex-wrap:wrap}
-  .strip .pane{flex-basis:76px;min-height:84px}
+  .box{height:auto;aspect-ratio:16/9}
+  .strip .pane,.slot{min-height:5.2rem}
+  .strip .pane{flex-basis:4.6rem}
   .strip .pane small{display:block;font-size:.72rem;max-width:100%;white-space:nowrap}
-  .slot{min-height:84px;flex-basis:44px}
+  .song.rev{max-width:40rem}
 }
-@media (max-width:859px){.left,.right{display:grid;gap:.9rem;min-width:0}.right{gap:1.3rem}.song.rev .left{order:2}}
-@media (hover:hover) and (min-width:860px){.keys{display:block}}
+.song.rev .left{display:none}
+.foot{margin-top:.6rem}
+.foot .link{color:var(--soft);font-weight:500}
 
-.end{text-align:center;display:grid;gap:1.4rem;justify-items:center;padding-top:1rem}
-.end h2{font-size:clamp(3.4rem,13vw,6rem)}
+.end{text-align:center;display:grid;gap:1.4rem;justify-items:center;padding-top:1rem;max-width:44rem;margin:0 auto}
+.end h2{font-size:clamp(3.2rem,13vw,5.6rem)}
 .end>p{font-size:1.3rem;color:var(--soft);margin-top:-.8rem}
 .end .window{width:100%}
 .end .panes{grid-auto-rows:44px}
@@ -281,7 +254,6 @@ kbd{font:700 .9em var(--body);background:var(--deep);border:1.5px solid var(--li
 .win{display:flex;flex-direction:column;height:100%;width:100%;gap:1.6vh;align-items:center}
 .win h2{font-size:clamp(3rem,min(9vw,16vh),13rem);text-align:center}
 .win p{font-size:clamp(1.1rem,2.2vw,3.4rem);color:var(--soft)}
-.tv .close{position:absolute;top:max(.6rem,env(safe-area-inset-top));right:.6rem;z-index:3;background:var(--lead);color:#fff;border-radius:8px}
 @media (orientation:portrait),(max-width:700px){
   .tv{padding:max(3.9rem,env(safe-area-inset-top)) .8rem max(1rem,env(safe-area-inset-bottom))}
   .ask{grid-template-columns:1fr;justify-items:center;text-align:center;gap:2.4vh}
@@ -316,18 +288,14 @@ kbd{font:700 .9em var(--body);background:var(--deep);border:1.5px solid var(--li
 
 <main id="host" class="host" hidden>
   <div id="view" class="wrap"></div>
-  <!-- The player sits outside the redrawn part, so it is made once and every later clip starts from the same tap-approved player. -->
   <section id="song" class="wrap song" hidden>
     <div class="song-head" id="head"></div>
     <div class="left">
-      <div class="screen" id="screen"><div class="box"><p class="cover"><span><b id="cover-big">Ready?</b><span id="cover-small">The video gives the answer away, so it stays hidden until the song plays.</span></span></p><div id="yt"></div></div></div>
-      <div class="playrow">
-        <button class="play" type="button" id="play" data-do="play"><i></i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path id="play-ico" d="M7 4.500v15l12.500-7.500z"/></svg><span id="play-lab">Play</span></button>
-        <button class="btn more" type="button" data-do="longer"><span>+5</span><span>seconds</span></button>
-      </div>
-      <p class="say" id="say" role="status"></p>
-      <div id="peek"></div>
-      <p class="keys"><kbd>Space</kbd> plays and stops the clip.</p>
+      <div class="screen"><div class="box" id="box"><div id="yt"></div>
+        <button class="cover" type="button" id="play" data-do="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg><b id="cover-big">Play</b><span id="cover-small"></span></button></div></div>
+      <div class="run" id="run" hidden><i></i><button class="link" type="button" data-do="stop">Stop</button></div>
+      <div class="say" id="say" role="status"></div>
+      <button class="link" type="button" data-do="swap" id="swap">Try a different song</button>
     </div>
     <div class="right" id="right"></div>
   </section>
@@ -341,134 +309,127 @@ kbd{font:700 .9em var(--body);background:var(--deep);border:1.5px solid var(--li
    year is when that recording first came out. It decides where the song belongs, so check it before changing it.
    clipStart is where Play begins, in seconds.
    yt is the video id from the YouTube address.
-   kind is worship, radio, gospel or rock.
    ============================================================ */
 const SONGS = [
-  {title:"I Saw the Light", artist:"Hank Williams", year:1948, kind:"rock", yt:"3VoWqGhLvF8", clipStart:19},
-  {title:"He’s Got the Whole World in His Hands", artist:"Laurie London", year:1957, kind:"rock", yt:"LVQLmKzASp4", clipStart:5},
-  {title:"Peace in the Valley", artist:"Elvis Presley", year:1957, kind:"gospel", yt:"7TUFoHrqI0Q", clipStart:43},
-  {title:"Crying in the Chapel", artist:"Elvis Presley", year:1965, kind:"rock", yt:"CYOUcV7nlN8", clipStart:0},
-  {title:"People Get Ready", artist:"The Impressions", year:1965, kind:"gospel", yt:"UG-KNy1MRTc", clipStart:36},
-  {title:"Turn! Turn! Turn!", artist:"The Byrds", year:1965, kind:"rock", yt:"pkuBh5n_Shc", clipStart:12},
-  {title:"How Great Thou Art", artist:"Elvis Presley", year:1967, kind:"gospel", yt:"YkJVQN9pK1k", clipStart:116},
-  {title:"Oh Happy Day", artist:"The Edwin Hawkins Singers", year:1968, kind:"gospel", yt:"KJohGa66FJM", clipStart:47},
-  {title:"I Wish We’d All Been Ready", artist:"Larry Norman", year:1969, kind:"rock", yt:"FE6uWulCo4I", clipStart:35},
-  {title:"Amazing Grace", artist:"Judy Collins", year:1970, kind:"rock", yt:"AtteRD5bBNQ", clipStart:0},
-  {title:"Morning Has Broken", artist:"Cat Stevens", year:1971, kind:"rock", yt:"DmAOBosGlHY", clipStart:12},
-  {title:"My Tribute (To God Be the Glory)", artist:"Andraé Crouch", year:1971, kind:"gospel", yt:"nUfrtIl3zkE", clipStart:61},
-  {title:"Put Your Hand in the Hand", artist:"Ocean", year:1971, kind:"rock", yt:"nh4Y9lT75Kw", clipStart:11},
-  {title:"Jesus Is Just Alright", artist:"The Doobie Brothers", year:1972, kind:"rock", yt:"8DqNFsPFfes", clipStart:30},
-  {title:"Why Me", artist:"Kris Kristofferson", year:1972, kind:"rock", yt:"DzVycgM8XHQ", clipStart:14},
-  {title:"Easter Song", artist:"2nd Chapter of Acts", year:1974, kind:"worship", yt:"h1zJxkzguZw", clipStart:3},
-  {title:"Goin’ Up Yonder", artist:"Walter Hawkins", year:1975, kind:"gospel", yt:"gYN3gltK2mg", clipStart:86},
-  {title:"Rise Again", artist:"Dallas Holm", year:1977, kind:"radio", yt:"X1dc8jXXPq0", clipStart:53},
-  {title:"You Put This Love in My Heart", artist:"Keith Green", year:1977, kind:"radio", yt:"7wtZmkLmIPU", clipStart:9},
-  {title:"Oh Lord, You’re Beautiful", artist:"Keith Green", year:1980, kind:"worship", yt:"NJpJAsC-Frg", clipStart:8},
-  {title:"One Day at a Time", artist:"Cristy Lane", year:1980, kind:"rock", yt:"42qnCwM1Hlg", clipStart:38},
-  {title:"We Shall Behold Him", artist:"Sandi Patty", year:1981, kind:"radio", yt:"lifepeqL94Q", clipStart:49},
-  {title:"El Shaddai", artist:"Amy Grant", year:1982, kind:"radio", yt:"_qJMl95lb9k", clipStart:30},
-  {title:"Friends", artist:"Michael W. Smith", year:1983, kind:"radio", yt:"wdPE0vqh9RQ", clipStart:72},
-  {title:"Thy Word", artist:"Amy Grant", year:1984, kind:"worship", yt:"a6LC8cu03Ig", clipStart:10},
-  {title:"Tomorrow", artist:"The Winans", year:1984, kind:"gospel", yt:"YUQQukbJr_s", clipStart:22},
-  {title:"Find a Way", artist:"Amy Grant", year:1985, kind:"radio", yt:"5P0vqMteKt8", clipStart:41},
-  {title:"To Hell with the Devil", artist:"Stryper", year:1986, kind:"rock", yt:"jYmh4aFGhkA", clipStart:70},
-  {title:"This Means War!", artist:"Petra", year:1987, kind:"rock", yt:"pCOH1Kc8VeU", clipStart:55},
-  {title:"Awesome God", artist:"Rich Mullins", year:1988, kind:"worship", yt:"nBnzAepXOE8", clipStart:10},
-  {title:"His Strength Is Perfect", artist:"Steven Curtis Chapman", year:1988, kind:"radio", yt:"zYYMyKhurJY", clipStart:52},
-  {title:"Beyond Belief", artist:"Petra", year:1990, kind:"rock", yt:"7KY7jLQGHA0", clipStart:56},
-  {title:"Place in This World", artist:"Michael W. Smith", year:1990, kind:"radio", yt:"n37CvloRmts", clipStart:47},
-  {title:"Addictive Love", artist:"BeBe and CeCe Winans", year:1991, kind:"gospel", yt:"OdA07UWo5pw", clipStart:121},
-  {title:"Baby Baby", artist:"Amy Grant", year:1991, kind:"rock", yt:"vMXuuYnoRdI", clipStart:18},
-  {title:"The Great Adventure", artist:"Steven Curtis Chapman", year:1992, kind:"radio", yt:"hVFPjIp6nkk", clipStart:61},
-  {title:"Big House", artist:"Audio Adrenaline", year:1993, kind:"rock", yt:"_sSpCVNkfKY", clipStart:59},
-  {title:"Why We Sing", artist:"Kirk Franklin", year:1993, kind:"gospel", yt:"kZosEgdE-mo", clipStart:57},
-  {title:"Shine", artist:"Newsboys", year:1994, kind:"radio", yt:"5gl1xu1wCN4", clipStart:64},
-  {title:"Flood", artist:"Jars of Clay", year:1995, kind:"rock", yt:"EfAhpX_wIBk", clipStart:12},
-  {title:"Jesus Freak", artist:"dc Talk", year:1995, kind:"rock", yt:"kbB0QrBIs9k", clipStart:64},
-  {title:"God", artist:"Rebecca St. James", year:1996, kind:"radio", yt:"H5qnk8Vj3sg", clipStart:51},
-  {title:"Total Praise", artist:"Richard Smallwood", year:1996, kind:"gospel", yt:"wVmwuCaUplU", clipStart:70},
-  {title:"Kiss Me", artist:"Sixpence None the Richer", year:1997, kind:"rock", yt:"CAC-onWPMB0", clipStart:55},
-  {title:"Stomp", artist:"God’s Property and Kirk Franklin", year:1997, kind:"gospel", yt:"TLQHxhaRNPI", clipStart:57},
-  {title:"Entertaining Angels", artist:"Newsboys", year:1998, kind:"radio", yt:"FmaH8BrYpxA", clipStart:67},
-  {title:"Dive", artist:"Steven Curtis Chapman", year:1999, kind:"radio", yt:"hXqXIicm8uU", clipStart:51},
-  {title:"Open My Heart", artist:"Yolanda Adams", year:1999, kind:"gospel", yt:"Gzd62fe-NJc", clipStart:37},
-  {title:"Shackles (Praise You)", artist:"Mary Mary", year:1999, kind:"gospel", yt:"V7eZD3TKn_M", clipStart:26},
-  {title:"We Fall Down", artist:"Donnie McClurkin", year:2000, kind:"gospel", yt:"bm3-G3_glLw", clipStart:4},
-  {title:"Alive", artist:"P.O.D.", year:2001, kind:"rock", yt:"ce2KN06dS7c", clipStart:36},
-  {title:"I Can Only Imagine", artist:"MercyMe", year:2001, kind:"radio", yt:"N_lrrq_opng", clipStart:30},
-  {title:"Blessed Be Your Name", artist:"Matt Redman", year:2002, kind:"worship", yt:"tTpTQ4kBLxA", clipStart:31},
-  {title:"Meant to Live", artist:"Switchfoot", year:2003, kind:"rock", yt:"OXcrEVFZOXs", clipStart:41},
-  {title:"Who Am I", artist:"Casting Crowns", year:2003, kind:"radio", yt:"3rT8Re1EIQc", clipStart:14},
-  {title:"Be My Escape", artist:"Relient K", year:2004, kind:"rock", yt:"lt-FPtnyxvs", clipStart:68},
-  {title:"How Great Is Our God", artist:"Chris Tomlin", year:2004, kind:"worship", yt:"KBD18rsVJHk", clipStart:70},
-  {title:"All Around Me", artist:"Flyleaf", year:2005, kind:"rock", yt:"xN0FFK8JSYE", clipStart:50},
-  {title:"Cry Out to Jesus", artist:"Third Day", year:2005, kind:"radio", yt:"JmVxRl5bc4Y", clipStart:73},
-  {title:"Held", artist:"Natalie Grant", year:2005, kind:"radio", yt:"9n97BGlQpxY", clipStart:74},
-  {title:"Praise You in This Storm", artist:"Casting Crowns", year:2005, kind:"radio", yt:"0YUGwUgBvTU", clipStart:57},
-  {title:"Amazing Grace (My Chains Are Gone)", artist:"Chris Tomlin", year:2006, kind:"worship", yt:"JsQ0s05sqOQ", clipStart:74},
-  {title:"Made to Love", artist:"TobyMac", year:2006, kind:"radio", yt:"cFJ5qCmvPkY", clipStart:30},
-  {title:"Mighty to Save", artist:"Hillsong Worship", year:2006, kind:"worship", yt:"GEAcs2B-kNc", clipStart:79},
-  {title:"Never Would Have Made It", artist:"Marvin Sapp", year:2007, kind:"gospel", yt:"TWrGjzBheno", clipStart:69},
-  {title:"Free to Be Me", artist:"Francesca Battistelli", year:2008, kind:"radio", yt:"EKSQjSdU8VA", clipStart:55},
-  {title:"Give Me Your Eyes", artist:"Brandon Heath", year:2008, kind:"radio", yt:"P5AkNqLuVgY", clipStart:46},
-  {title:"City on Our Knees", artist:"TobyMac", year:2009, kind:"radio", yt:"v9XyAMnSh6g", clipStart:80},
-  {title:"How He Loves", artist:"David Crowder Band", year:2009, kind:"worship", yt:"TCunuL58odQ", clipStart:46},
-  {title:"Monster", artist:"Skillet", year:2009, kind:"rock", yt:"sjnP_yTFOqM", clipStart:45},
-  {title:"Lead Me", artist:"Sanctus Real", year:2010, kind:"radio", yt:"yLr6G8Xy5uc", clipStart:40},
-  {title:"Our God", artist:"Chris Tomlin", year:2010, kind:"worship", yt:"R-JZ9KsI7YI", clipStart:49},
-  {title:"10,000 Reasons (Bless the Lord)", artist:"Matt Redman", year:2011, kind:"worship", yt:"XtwIT8JjddM", clipStart:9},
-  {title:"Blessings", artist:"Laura Story", year:2011, kind:"radio", yt:"JKPeoPiK9XE", clipStart:16},
-  {title:"Courageous", artist:"Casting Crowns", year:2011, kind:"radio", yt:"pkM-gDcmJeM", clipStart:3},
-  {title:"I Smile", artist:"Kirk Franklin", year:2011, kind:"gospel", yt:"Z8SPwT3nQZ8", clipStart:51},
-  {title:"Need You Now (How Many Times)", artist:"Plumb", year:2012, kind:"radio", yt:"9ylnx0NA9X4", clipStart:55},
-  {title:"Take Me to the King", artist:"Tamela Mann", year:2012, kind:"gospel", yt:"XvV9p-wU4hk", clipStart:83},
-  {title:"Every Praise", artist:"Hezekiah Walker", year:2013, kind:"gospel", yt:"UuuZMg6NVeA", clipStart:34},
-  {title:"Oceans (Where Feet May Fail)", artist:"Hillsong UNITED", year:2013, kind:"worship", yt:"dy9nwe9_xzw", clipStart:59},
-  {title:"Overcomer", artist:"Mandisa", year:2013, kind:"radio", yt:"z29olPjFbqg", clipStart:66},
-  {title:"Greater", artist:"MercyMe", year:2014, kind:"radio", yt:"GXI0B4iMLuU", clipStart:45},
-  {title:"How Can It Be", artist:"Lauren Daigle", year:2014, kind:"radio", yt:"Wt5X91ciE6Y", clipStart:49},
-  {title:"My Lighthouse", artist:"Rend Collective", year:2014, kind:"worship", yt:"HA8VtUPgqTc", clipStart:48},
-  {title:"Feel It", artist:"TobyMac", year:2015, kind:"radio", yt:"pUiGjLAxTp8", clipStart:30},
-  {title:"Good Good Father", artist:"Chris Tomlin", year:2015, kind:"worship", yt:"CqybaIesbuA", clipStart:39},
-  {title:"Chain Breaker", artist:"Zach Williams", year:2016, kind:"radio", yt:"JGYjKR69M6U", clipStart:41},
-  {title:"Feel Invincible", artist:"Skillet", year:2016, kind:"rock", yt:"Qzw6A2WC5Qo", clipStart:39},
-  {title:"What a Beautiful Name", artist:"Hillsong Worship", year:2016, kind:"worship", yt:"r5L6QlAH3L4", clipStart:31},
-  {title:"Even If", artist:"MercyMe", year:2017, kind:"radio", yt:"B6fA35Ved-Y", clipStart:66},
-  {title:"Reckless Love", artist:"Cory Asbury", year:2017, kind:"worship", yt:"Sc6SSHuZvQE", clipStart:56},
-  {title:"Living Hope", artist:"Phil Wickham", year:2018, kind:"worship", yt:"ifFovH-dhHw", clipStart:58},
-  {title:"Who You Say I Am", artist:"Hillsong Worship", year:2018, kind:"worship", yt:"IcC1Bp13n_4", clipStart:33},
-  {title:"You Say", artist:"Lauren Daigle", year:2018, kind:"radio", yt:"N8WK9HmF53w", clipStart:67},
-  {title:"joy.", artist:"for KING & COUNTRY", year:2018, kind:"radio", yt:"lA7n7TwPDmw", clipStart:100},
-  {title:"There Was Jesus", artist:"Zach Williams and Dolly Parton", year:2019, kind:"radio", yt:"37wV6D49iEY", clipStart:29},
-  {title:"Truth Be Told", artist:"Matthew West", year:2019, kind:"radio", yt:"j4wYkS8Z3Io", clipStart:37},
-  {title:"Way Maker", artist:"Leeland", year:2019, kind:"worship", yt:"LY_3kA-w2GQ", clipStart:39},
-  {title:"Battle Belongs", artist:"Phil Wickham", year:2020, kind:"worship", yt:"johgSkNj3-A", clipStart:65},
-  {title:"Gratitude", artist:"Brandon Lake", year:2020, kind:"worship", yt:"ffszHwWyRQc", clipStart:46},
-  {title:"Graves Into Gardens", artist:"Elevation Worship", year:2020, kind:"worship", yt:"KwX1f2gYKZ4", clipStart:204},
-  {title:"Rise Up (Lazarus)", artist:"CAIN", year:2020, kind:"radio", yt:"pw8IgPHRBr4", clipStart:42},
-  {title:"The Blessing", artist:"Kari Jobe and Cody Carnes", year:2020, kind:"worship", yt:"OKd0B2YhHpk", clipStart:7},
-  {title:"Believe for It", artist:"CeCe Winans", year:2021, kind:"gospel", yt:"n4ggKHAK_xk", clipStart:74},
-  {title:"Goodness of God", artist:"CeCe Winans", year:2021, kind:"gospel", yt:"-AwLTeMyq20", clipStart:44},
-  {title:"Jireh", artist:"Elevation Worship and Maverick City", year:2021, kind:"worship", yt:"mC-zw0zCCtg", clipStart:63},
-  {title:"My Jesus", artist:"Anne Wilson", year:2021, kind:"radio", yt:"cWLm6z42Gk8", clipStart:11},
-  {title:"Holy Forever", artist:"Chris Tomlin", year:2022, kind:"worship", yt:"IkHgxKemCRk", clipStart:85},
-  {title:"In Jesus Name (God of Possible)", artist:"Katy Nichole", year:2022, kind:"radio", yt:"ihrUIPfvTh8", clipStart:39},
-  {title:"Counting My Blessings", artist:"Seph Schlueter", year:2023, kind:"radio", yt:"aZjWYgq9QfM", clipStart:28},
-  {title:"Praise", artist:"Elevation Worship", year:2023, kind:"worship", yt:"f2oxGYpuLkw", clipStart:11},
-  {title:"Good Day", artist:"Forrest Frank", year:2024, kind:"radio", yt:"Uc_HxKMKB_E", clipStart:12},
-  {title:"Hard Fought Hallelujah", artist:"Brandon Lake", year:2024, kind:"radio", yt:"CtJPdiYk15g", clipStart:60},
-  {title:"That’s My King", artist:"CeCe Winans", year:2024, kind:"gospel", yt:"cM5qFXQ0p1o", clipStart:35},
-  {title:"Your Way’s Better", artist:"Forrest Frank", year:2024, kind:"radio", yt:"T1LRsp8qBY0", clipStart:52},
+  {title:"I Saw the Light", artist:"Hank Williams", year:1948, yt:"3VoWqGhLvF8", clipStart:19},
+  {title:"He’s Got the Whole World in His Hands", artist:"Laurie London", year:1957, yt:"LVQLmKzASp4", clipStart:5},
+  {title:"Peace in the Valley", artist:"Elvis Presley", year:1957, yt:"7TUFoHrqI0Q", clipStart:43},
+  {title:"Crying in the Chapel", artist:"Elvis Presley", year:1965, yt:"CYOUcV7nlN8", clipStart:0},
+  {title:"People Get Ready", artist:"The Impressions", year:1965, yt:"UG-KNy1MRTc", clipStart:36},
+  {title:"Turn! Turn! Turn!", artist:"The Byrds", year:1965, yt:"pkuBh5n_Shc", clipStart:12},
+  {title:"How Great Thou Art", artist:"Elvis Presley", year:1967, yt:"YkJVQN9pK1k", clipStart:116},
+  {title:"Oh Happy Day", artist:"The Edwin Hawkins Singers", year:1968, yt:"KJohGa66FJM", clipStart:47},
+  {title:"I Wish We’d All Been Ready", artist:"Larry Norman", year:1969, yt:"FE6uWulCo4I", clipStart:35},
+  {title:"Amazing Grace", artist:"Judy Collins", year:1970, yt:"AtteRD5bBNQ", clipStart:0},
+  {title:"Morning Has Broken", artist:"Cat Stevens", year:1971, yt:"DmAOBosGlHY", clipStart:12},
+  {title:"My Tribute (To God Be the Glory)", artist:"Andraé Crouch", year:1971, yt:"nUfrtIl3zkE", clipStart:61},
+  {title:"Put Your Hand in the Hand", artist:"Ocean", year:1971, yt:"nh4Y9lT75Kw", clipStart:11},
+  {title:"Jesus Is Just Alright", artist:"The Doobie Brothers", year:1972, yt:"8DqNFsPFfes", clipStart:30},
+  {title:"Why Me", artist:"Kris Kristofferson", year:1972, yt:"DzVycgM8XHQ", clipStart:14},
+  {title:"Easter Song", artist:"2nd Chapter of Acts", year:1974, yt:"h1zJxkzguZw", clipStart:3},
+  {title:"Goin’ Up Yonder", artist:"Walter Hawkins", year:1975, yt:"gYN3gltK2mg", clipStart:86},
+  {title:"Rise Again", artist:"Dallas Holm", year:1977, yt:"X1dc8jXXPq0", clipStart:53},
+  {title:"You Put This Love in My Heart", artist:"Keith Green", year:1977, yt:"7wtZmkLmIPU", clipStart:9},
+  {title:"Oh Lord, You’re Beautiful", artist:"Keith Green", year:1980, yt:"NJpJAsC-Frg", clipStart:8},
+  {title:"One Day at a Time", artist:"Cristy Lane", year:1980, yt:"42qnCwM1Hlg", clipStart:38},
+  {title:"We Shall Behold Him", artist:"Sandi Patty", year:1981, yt:"lifepeqL94Q", clipStart:49},
+  {title:"El Shaddai", artist:"Amy Grant", year:1982, yt:"_qJMl95lb9k", clipStart:30},
+  {title:"Friends", artist:"Michael W. Smith", year:1983, yt:"wdPE0vqh9RQ", clipStart:72},
+  {title:"Thy Word", artist:"Amy Grant", year:1984, yt:"a6LC8cu03Ig", clipStart:10},
+  {title:"Tomorrow", artist:"The Winans", year:1984, yt:"YUQQukbJr_s", clipStart:22},
+  {title:"Find a Way", artist:"Amy Grant", year:1985, yt:"5P0vqMteKt8", clipStart:41},
+  {title:"To Hell with the Devil", artist:"Stryper", year:1986, yt:"jYmh4aFGhkA", clipStart:70},
+  {title:"This Means War!", artist:"Petra", year:1987, yt:"pCOH1Kc8VeU", clipStart:55},
+  {title:"Awesome God", artist:"Rich Mullins", year:1988, yt:"nBnzAepXOE8", clipStart:10},
+  {title:"His Strength Is Perfect", artist:"Steven Curtis Chapman", year:1988, yt:"zYYMyKhurJY", clipStart:52},
+  {title:"Beyond Belief", artist:"Petra", year:1990, yt:"7KY7jLQGHA0", clipStart:56},
+  {title:"Place in This World", artist:"Michael W. Smith", year:1990, yt:"n37CvloRmts", clipStart:47},
+  {title:"Addictive Love", artist:"BeBe and CeCe Winans", year:1991, yt:"OdA07UWo5pw", clipStart:121},
+  {title:"Baby Baby", artist:"Amy Grant", year:1991, yt:"vMXuuYnoRdI", clipStart:18},
+  {title:"The Great Adventure", artist:"Steven Curtis Chapman", year:1992, yt:"hVFPjIp6nkk", clipStart:61},
+  {title:"Big House", artist:"Audio Adrenaline", year:1993, yt:"_sSpCVNkfKY", clipStart:59},
+  {title:"Why We Sing", artist:"Kirk Franklin", year:1993, yt:"kZosEgdE-mo", clipStart:57},
+  {title:"Shine", artist:"Newsboys", year:1994, yt:"5gl1xu1wCN4", clipStart:64},
+  {title:"Flood", artist:"Jars of Clay", year:1995, yt:"EfAhpX_wIBk", clipStart:12},
+  {title:"Jesus Freak", artist:"dc Talk", year:1995, yt:"kbB0QrBIs9k", clipStart:64},
+  {title:"God", artist:"Rebecca St. James", year:1996, yt:"H5qnk8Vj3sg", clipStart:51},
+  {title:"Total Praise", artist:"Richard Smallwood", year:1996, yt:"wVmwuCaUplU", clipStart:70},
+  {title:"Kiss Me", artist:"Sixpence None the Richer", year:1997, yt:"CAC-onWPMB0", clipStart:55},
+  {title:"Stomp", artist:"God’s Property and Kirk Franklin", year:1997, yt:"TLQHxhaRNPI", clipStart:57},
+  {title:"Entertaining Angels", artist:"Newsboys", year:1998, yt:"FmaH8BrYpxA", clipStart:67},
+  {title:"Dive", artist:"Steven Curtis Chapman", year:1999, yt:"hXqXIicm8uU", clipStart:51},
+  {title:"Open My Heart", artist:"Yolanda Adams", year:1999, yt:"Gzd62fe-NJc", clipStart:37},
+  {title:"Shackles (Praise You)", artist:"Mary Mary", year:1999, yt:"V7eZD3TKn_M", clipStart:26},
+  {title:"We Fall Down", artist:"Donnie McClurkin", year:2000, yt:"bm3-G3_glLw", clipStart:4},
+  {title:"Alive", artist:"P.O.D.", year:2001, yt:"ce2KN06dS7c", clipStart:36},
+  {title:"I Can Only Imagine", artist:"MercyMe", year:2001, yt:"N_lrrq_opng", clipStart:30},
+  {title:"Blessed Be Your Name", artist:"Matt Redman", year:2002, yt:"tTpTQ4kBLxA", clipStart:31},
+  {title:"Meant to Live", artist:"Switchfoot", year:2003, yt:"OXcrEVFZOXs", clipStart:41},
+  {title:"Who Am I", artist:"Casting Crowns", year:2003, yt:"3rT8Re1EIQc", clipStart:14},
+  {title:"Be My Escape", artist:"Relient K", year:2004, yt:"lt-FPtnyxvs", clipStart:68},
+  {title:"How Great Is Our God", artist:"Chris Tomlin", year:2004, yt:"KBD18rsVJHk", clipStart:70},
+  {title:"All Around Me", artist:"Flyleaf", year:2005, yt:"xN0FFK8JSYE", clipStart:50},
+  {title:"Cry Out to Jesus", artist:"Third Day", year:2005, yt:"JmVxRl5bc4Y", clipStart:73},
+  {title:"Held", artist:"Natalie Grant", year:2005, yt:"9n97BGlQpxY", clipStart:74},
+  {title:"Praise You in This Storm", artist:"Casting Crowns", year:2005, yt:"0YUGwUgBvTU", clipStart:57},
+  {title:"Amazing Grace (My Chains Are Gone)", artist:"Chris Tomlin", year:2006, yt:"JsQ0s05sqOQ", clipStart:74},
+  {title:"Made to Love", artist:"TobyMac", year:2006, yt:"cFJ5qCmvPkY", clipStart:30},
+  {title:"Mighty to Save", artist:"Hillsong Worship", year:2006, yt:"GEAcs2B-kNc", clipStart:79},
+  {title:"Never Would Have Made It", artist:"Marvin Sapp", year:2007, yt:"TWrGjzBheno", clipStart:69},
+  {title:"Free to Be Me", artist:"Francesca Battistelli", year:2008, yt:"EKSQjSdU8VA", clipStart:55},
+  {title:"Give Me Your Eyes", artist:"Brandon Heath", year:2008, yt:"P5AkNqLuVgY", clipStart:46},
+  {title:"City on Our Knees", artist:"TobyMac", year:2009, yt:"v9XyAMnSh6g", clipStart:80},
+  {title:"How He Loves", artist:"David Crowder Band", year:2009, yt:"TCunuL58odQ", clipStart:46},
+  {title:"Monster", artist:"Skillet", year:2009, yt:"sjnP_yTFOqM", clipStart:45},
+  {title:"Lead Me", artist:"Sanctus Real", year:2010, yt:"yLr6G8Xy5uc", clipStart:40},
+  {title:"Our God", artist:"Chris Tomlin", year:2010, yt:"R-JZ9KsI7YI", clipStart:49},
+  {title:"10,000 Reasons (Bless the Lord)", artist:"Matt Redman", year:2011, yt:"XtwIT8JjddM", clipStart:9},
+  {title:"Blessings", artist:"Laura Story", year:2011, yt:"JKPeoPiK9XE", clipStart:16},
+  {title:"Courageous", artist:"Casting Crowns", year:2011, yt:"pkM-gDcmJeM", clipStart:3},
+  {title:"I Smile", artist:"Kirk Franklin", year:2011, yt:"Z8SPwT3nQZ8", clipStart:51},
+  {title:"Need You Now (How Many Times)", artist:"Plumb", year:2012, yt:"9ylnx0NA9X4", clipStart:55},
+  {title:"Take Me to the King", artist:"Tamela Mann", year:2012, yt:"XvV9p-wU4hk", clipStart:83},
+  {title:"Every Praise", artist:"Hezekiah Walker", year:2013, yt:"UuuZMg6NVeA", clipStart:34},
+  {title:"Oceans (Where Feet May Fail)", artist:"Hillsong UNITED", year:2013, yt:"dy9nwe9_xzw", clipStart:59},
+  {title:"Overcomer", artist:"Mandisa", year:2013, yt:"z29olPjFbqg", clipStart:66},
+  {title:"Greater", artist:"MercyMe", year:2014, yt:"GXI0B4iMLuU", clipStart:45},
+  {title:"How Can It Be", artist:"Lauren Daigle", year:2014, yt:"Wt5X91ciE6Y", clipStart:49},
+  {title:"My Lighthouse", artist:"Rend Collective", year:2014, yt:"HA8VtUPgqTc", clipStart:48},
+  {title:"Feel It", artist:"TobyMac", year:2015, yt:"pUiGjLAxTp8", clipStart:30},
+  {title:"Good Good Father", artist:"Chris Tomlin", year:2015, yt:"CqybaIesbuA", clipStart:39},
+  {title:"Chain Breaker", artist:"Zach Williams", year:2016, yt:"JGYjKR69M6U", clipStart:41},
+  {title:"Feel Invincible", artist:"Skillet", year:2016, yt:"Qzw6A2WC5Qo", clipStart:39},
+  {title:"What a Beautiful Name", artist:"Hillsong Worship", year:2016, yt:"r5L6QlAH3L4", clipStart:31},
+  {title:"Even If", artist:"MercyMe", year:2017, yt:"B6fA35Ved-Y", clipStart:66},
+  {title:"Reckless Love", artist:"Cory Asbury", year:2017, yt:"Sc6SSHuZvQE", clipStart:56},
+  {title:"Living Hope", artist:"Phil Wickham", year:2018, yt:"ifFovH-dhHw", clipStart:58},
+  {title:"Who You Say I Am", artist:"Hillsong Worship", year:2018, yt:"IcC1Bp13n_4", clipStart:33},
+  {title:"You Say", artist:"Lauren Daigle", year:2018, yt:"N8WK9HmF53w", clipStart:67},
+  {title:"joy.", artist:"for KING & COUNTRY", year:2018, yt:"lA7n7TwPDmw", clipStart:100},
+  {title:"There Was Jesus", artist:"Zach Williams and Dolly Parton", year:2019, yt:"37wV6D49iEY", clipStart:29},
+  {title:"Truth Be Told", artist:"Matthew West", year:2019, yt:"j4wYkS8Z3Io", clipStart:37},
+  {title:"Way Maker", artist:"Leeland", year:2019, yt:"LY_3kA-w2GQ", clipStart:39},
+  {title:"Battle Belongs", artist:"Phil Wickham", year:2020, yt:"johgSkNj3-A", clipStart:65},
+  {title:"Gratitude", artist:"Brandon Lake", year:2020, yt:"ffszHwWyRQc", clipStart:46},
+  {title:"Graves Into Gardens", artist:"Elevation Worship", year:2020, yt:"KwX1f2gYKZ4", clipStart:204},
+  {title:"Rise Up (Lazarus)", artist:"CAIN", year:2020, yt:"pw8IgPHRBr4", clipStart:42},
+  {title:"The Blessing", artist:"Kari Jobe and Cody Carnes", year:2020, yt:"OKd0B2YhHpk", clipStart:7},
+  {title:"Believe for It", artist:"CeCe Winans", year:2021, yt:"n4ggKHAK_xk", clipStart:74},
+  {title:"Goodness of God", artist:"CeCe Winans", year:2021, yt:"-AwLTeMyq20", clipStart:44},
+  {title:"Jireh", artist:"Elevation Worship and Maverick City", year:2021, yt:"mC-zw0zCCtg", clipStart:63},
+  {title:"My Jesus", artist:"Anne Wilson", year:2021, yt:"cWLm6z42Gk8", clipStart:11},
+  {title:"Holy Forever", artist:"Chris Tomlin", year:2022, yt:"IkHgxKemCRk", clipStart:85},
+  {title:"In Jesus Name (God of Possible)", artist:"Katy Nichole", year:2022, yt:"ihrUIPfvTh8", clipStart:39},
+  {title:"Counting My Blessings", artist:"Seph Schlueter", year:2023, yt:"aZjWYgq9QfM", clipStart:28},
+  {title:"Praise", artist:"Elevation Worship", year:2023, yt:"f2oxGYpuLkw", clipStart:11},
+  {title:"Good Day", artist:"Forrest Frank", year:2024, yt:"Uc_HxKMKB_E", clipStart:12},
+  {title:"Hard Fought Hallelujah", artist:"Brandon Lake", year:2024, yt:"CtJPdiYk15g", clipStart:60},
+  {title:"That’s My King", artist:"CeCe Winans", year:2024, yt:"cM5qFXQ0p1o", clipStart:35},
+  {title:"Your Way’s Better", artist:"Forrest Frank", year:2024, yt:"T1LRsp8qBY0", clipStart:52},
 ];
 
 const LIVE = "https://bradenpeays.github.io/chorus/";   // where the player lives when this file is opened straight from a laptop
-const NAMES = ["Sopranos","Altos","Tenors","Basses","Front Pew","Back Pew"];
-const CLIPS = [10,15,20,30];
-const GOALS = [5,7,10];
-const KINDS = {worship:"Worship",radio:"Christian radio",gospel:"Gospel",rock:"Rock and pop"};
-const ERAS = [["Before 1980",0,1979],["1980s",1980,1989],["1990s",1990,1999],["2000s",2000,2009],["2010s",2010,2019],["2020s",2020,2099]];
-const LEVELS = {regular:{name:"Regular",tokens:2},pro:{name:"Pro",tokens:5},expert:{name:"Expert",tokens:3}};
-const MOST = 5, TRADE = 3;   // the most tokens a team can hold, and what a free song costs
+const CLIPS = [10,20,30], GOALS = [5,7,10], MOST = 5;   // MOST is the most tokens a team can hold
 const byId = Object.fromEntries(SONGS.map(s=>[s.yt,s]));
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -476,11 +437,10 @@ const clock = s => Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")
 const count = (n,w) => `${n} ${w}${n===1?"":"s"}`;
 const store = {
   get(k){try{return JSON.parse(localStorage.getItem("chorus:"+k))}catch{return null}},
-  set(k,v){try{localStorage.setItem("chorus:"+k,JSON.stringify(v))}catch{}},
-  del(k){try{localStorage.removeItem("chorus:"+k)}catch{}}
+  set(k,v){try{localStorage.setItem("chorus:"+k,JSON.stringify(v))}catch{}}
 };
 const svg = (d,c="") => `<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-const ico = {x:svg("M6 6l12 12M18 6L6 18"),plus:svg("M12 5v14M5 12h14"),tick:svg("M5 12.500l4.500 4.500L19 7.500","tick"),tv:svg("M3 5h18v12H3zM8 21h8"),more:svg("M9 5l7 7-7 7")};
+const ico = {plus:svg("M12 5v14M5 12h14"),tick:svg("M5 12.500l4.500 4.500L19 7.500"),tv:svg("M3 5h18v12H3zM8 21h8"),more:svg("M9 5l7 7-7 7")};
 const glass = '<svg class="glass" aria-hidden="true"><use href="#g-pane"/></svg>';
 const arch = '<svg class="arch" viewBox="0 0 200 104" preserveAspectRatio="none" aria-hidden="true"><use href="#g-arch"/></svg>';
 
@@ -496,7 +456,7 @@ const paneHTML = (c,cls="") => `<div class="pane ${tint(c.year)} ${cls}">${glass
 const windowHTML = (ts,goal) => `<div class="window${ts.length===1?" one":""}">${ts.map(t=>`<section class="lancet">${arch}<h3>${esc(t.name)}</h3><div class="panes">${
   `<div class="pane none">${glass}</div>`.repeat(Math.max(0,goal-t.line.length))}${[...t.line].reverse().map(c=>paneHTML(c)).join("")}</div></section>`).join("")}</div>`;
 const tokHTML = n => `<span class="tok" role="img" aria-label="${count(n,"token")}">${"<i></i>".repeat(n)}</span>`;
-const scoresHTML = p => `<div class="scores">${p.teams.map((t,i)=>`<div class="score${p.turn===i?" now":""}"><span>${esc(t.name)}</span><span><b>${t.line.length}</b> of ${p.goal}</span>${tokHTML(t.tokens)}</div>`).join("")}</div>`;
+const scoresHTML = p => `<div class="scores">${p.teams.map((t,i)=>`<div class="score${p.turn===i?" now":""}"><span>${esc(t.name)}</span><span><b>${t.line.length}</b> of ${p.goal}</span>${p.tokens?tokHTML(t.tokens):""}</div>`).join("")}</div>`;
 function between(line,s){ // a spot on a timeline, in words
   const a=line[s-1]?.year,b=line[s]?.year;
   return a==null?`Before ${b}`:b==null?`After ${a}`:a===b?`In ${a}`:`Between ${a} and ${b}`;
@@ -534,7 +494,6 @@ const TV = {
     let h="";
     if(p.phase==="wait") h=`<div class="stage"><div class="lobby" style="justify-content:center"><h1>Chorus</h1><p>Start the game on this computer, in this browser, and it will show up here.</p></div></div>`;
     else if(p.phase==="setup") h=`<div class="stage"><div class="lobby"><h1>Chorus</h1>${windowHTML(p.teams,p.goal)}</div></div>`;
-    else if(p.phase==="windows") h=`<div class="stage">${windowHTML(p.teams,p.goal)}</div>${scoresHTML(p)}`;
     else if(p.phase==="end") h=`<div class="stage"><div class="win"><h2>${esc(p.head)}</h2><p>${esc(p.sub)}</p>${windowHTML(p.teams,p.goal)}</div></div>`;
     else{
       const t=p.teams[p.turn], mine=p.marks.find(m=>!m.rival);
@@ -543,7 +502,7 @@ const TV = {
         : `<h2>${esc(t.name)}</h2><p class="what">${p.playing?"Listen":mine?esc(between(t.line,mine.slot)):p.heard?"Where does it go?":"Get ready to listen"}</p>${mine&&p.rivals?`<p class="by">Think that’s wrong? Spend a token to steal it.</p>`:""}`;
       h=`<div class="stage"><div class="ask">${p.phase==="reveal"?`<div class="year rise" aria-hidden="true">${p.year}</div>`:this.rose(p.len)}<div>${words}</div></div></div>${this.line(p)}${scoresHTML(p)}`;
     }
-    this.el.innerHTML=(this.close||"")+h;
+    this.el.innerHTML=h;
   },
   tick(p){
     if(p.phase!=="turn")return;
@@ -578,8 +537,10 @@ function runTV(){
 
 /* ============================================================
    PLAYING A CLIP
-   YouTube's own player, made once. If this file was opened straight from a laptop, YouTube refuses to run in it,
-   so the player is borrowed from the live page (#player) in a frame and given the same few instructions.
+   Every song gets a brand new YouTube player. Reusing one player worked on a laptop, but on a real iPhone
+   the second song came up black.
+   If this file was opened straight from a laptop, YouTube refuses to run in it, so the player is borrowed
+   from the live page (#player) in a frame and given the same few instructions.
    ============================================================ */
 function loadYT(){
   return new Promise((ok,no)=>{
@@ -590,377 +551,316 @@ function loadYT(){
   });
 }
 function directPlayer(el,tell){
-  let yt,ready=false,want=null,hushed=false;
-  const near=at=>{if(Math.abs((yt.getCurrentTime()||0)-at)>.4)yt.seekTo(at,true)};
-  const cue=(id,at)=>{ if(ready) yt.cueVideoById({videoId:id,startSeconds:at}); else {want=[id,at]; make(id,at);} };
-  let making=false;
-  async function make(id,at){
-    if(making)return; making=true;
-    try{await loadYT()}catch(e){making=false;return tell({type:"fail",why:e})}
-    yt=new YT.Player(el,{width:"100%",height:"100%",videoId:want[0],
-      playerVars:{playsinline:1,rel:0,fs:0,iv_load_policy:3,start:Math.floor(want[1]),origin:location.origin},
-      events:{
-        onReady(){ready=true;const f=yt.getIframe();f.title="YouTube video";if(want[0]!==id)cue(...want);tell({type:"ready"})},
-        onStateChange(e){tell({type:"state",state:e.data})},
-        onError(e){tell({type:"fail",why:e.data})}
-      }});
-    setInterval(()=>{if(ready&&yt.getPlayerState)tell({type:"tick",state:yt.getPlayerState(),time:yt.getCurrentTime()||0})},100);
-  }
-  return {cue,
-    play(at){if(ready){near(at);if(hushed){yt.unMute();hushed=false}yt.playVideo()}},
-    // Phones only let sound start from a tap. Running the video silently from that tap lets it be heard once the countdown ends.
-    unlock(at){if(ready){hushed=true;yt.mute();near(at);yt.playVideo()}},
-    pause(){ready&&yt.pauseVideo()}, get ready(){return ready}};
+  let yt=null,ready=false,turn=0,played=false;
+  setInterval(()=>{if(ready&&yt.getPlayerState)tell({type:"tick",state:yt.getPlayerState(),time:yt.getCurrentTime()||0})},100);
+  return {
+    async cue(id,at){
+      const me=++turn, mine=f=>e=>{if(me===turn)f(e)}; this.clear(me);
+      try{await loadYT()}catch(e){return me===turn&&tell({type:"fail",why:e})}
+      if(me!==turn)return;
+      const spot=document.createElement("div"); el.append(spot);
+      yt=new YT.Player(spot,{width:"100%",height:"100%",videoId:id,
+        playerVars:{playsinline:1,rel:0,fs:0,iv_load_policy:3,start:Math.floor(at),origin:location.origin},
+        events:{
+          onReady:mine(()=>{ready=true;yt.getIframe().title="YouTube video";tell({type:"ready"})}),
+          onStateChange:mine(e=>tell({type:"state",state:e.data})),
+          onAutoplayBlocked:mine(()=>tell({type:"blocked"})),
+          onError:mine(e=>tell({type:"fail",why:e.data}))
+        }});
+    },
+    clear(me){if(me==null)turn++; ready=played=false; if(yt){try{yt.destroy()}catch{}yt=null} el.replaceChildren()},
+    play(at){if(!ready)return; if(played)yt.seekTo(at,true); played=true; yt.playVideo()},
+    seek(at){ready&&yt.seekTo(at,true)},
+    pause(){ready&&yt.pauseVideo()}
+  };
 }
 function borrowedPlayer(el,tell){
-  const f=document.createElement("iframe"); let ready=false,want=null;
-  f.src=LIVE+"#player"; f.allow="autoplay; encrypted-media; fullscreen"; f.title="YouTube video"; f.referrerPolicy="origin"; el.replaceWith(f);
+  const f=document.createElement("iframe"); let up=false,want=null;
+  f.src=LIVE+"#player"; f.allow="autoplay; encrypted-media; fullscreen"; f.title="YouTube video"; f.referrerPolicy="origin"; el.replaceChildren(f);
   const send=m=>f.contentWindow.postMessage({chorus:"player",...m},"*");
   addEventListener("message",e=>{
     if(e.source!==f.contentWindow||!e.data||e.data.chorus!=="player")return;
-    const d=e.data; if(d.type==="up"){want&&send({cmd:"cue",id:want[0],at:want[1]});return}
-    if(d.type==="ready")ready=true; tell(d);
+    if(e.data.type==="up"){up=true;want&&send(want);return}
+    tell(e.data);
   });
-  setTimeout(()=>ready||tell({type:"fail",why:"offline"}),20000);
-  return {cue(id,at){want=[id,at];send({cmd:"cue",id,at})},play(at){send({cmd:"play",at})},unlock(at){send({cmd:"unlock",at})},pause(){send({cmd:"pause"})},get ready(){return ready}};
+  setTimeout(()=>up||tell({type:"fail",why:"offline"}),20000);
+  return {cue(id,at){want={cmd:"cue",id,at};send(want)},clear(){want=null;send({cmd:"clear"})},play(at){send({cmd:"play",at})},seek(at){send({cmd:"seek",at})},pause(){send({cmd:"pause"})}};
 }
 function runPlayer(){ // the page inside that frame
-  document.body.innerHTML='<div id="yt"></div><style>body{background:#000}#yt,iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style>';
+  document.body.innerHTML='<div id="yt"></div><style>body{background:#000}#yt,iframe{position:fixed;inset:0;width:100%;height:100%;border:0;opacity:1!important;pointer-events:auto!important}</style>';
   const up=m=>parent.postMessage({chorus:"player",...m},"*"), p=directPlayer($("#yt"),up);
   addEventListener("message",e=>{
     const d=e.data; if(e.source!==parent||!d||d.chorus!=="player")return;
-    if(d.cmd==="cue"&&/^[\w-]{11}$/.test(d.id))p.cue(d.id,+d.at||0);
-    if(d.cmd==="play")p.play(+d.at||0); if(d.cmd==="unlock")p.unlock(+d.at||0); if(d.cmd==="pause")p.pause();
+    const at=+d.at||0;
+    if(d.cmd==="cue"&&/^[\w-]{11}$/.test(d.id))p.cue(d.id,at);
+    if(d.cmd==="play")p.play(at); if(d.cmd==="seek")p.seek(at); if(d.cmd==="pause")p.pause(); if(d.cmd==="clear")p.clear();
   });
   up({type:"up"});
 }
 
 /* ============================================================
-   THE HOST SCREEN
+   THE GAME
 
-   The rules, in short. Each team starts with one song on its timeline and two tokens. On a turn a clip plays and the team
-   says where it belongs among the songs they already have. Right, and they keep it. Naming the song and the artist earns a token.
-   A token skips a song, or buys a rival one try at stealing. Three tokens buy a song outright. First to fill the window wins.
+   Each team starts with one song. On a turn a clip plays and the team says where it belongs among the songs they have.
+   Right, and they keep it. First to the goal wins. One team means the whole room plays together.
+   Tokens are off unless someone turns them on: two each, one earned for naming the song and the artist,
+   one spent to steal another team's song or to skip your own.
    ============================================================ */
-let G, player=null, tvWin=null, tvSeen=0, room=false, placer=null, tradedMsg="";
-const clip={on:false,heard:0,extra:0,time:-1,free:false,tapped:0,bad:false,done:false,endsAt:0};
-const freshCfg=()=>({mode:"teams",teams:NAMES.slice(0,2).map(name=>({name,level:"regular"})),holder:"host",clip:20,goal:10,kinds:Object.keys(KINDS),eras:ERAS.map((_,i)=>i)});
-const blank=()=>({phase:"setup",cfg:freshCfg(),teams:[],deck:[],out:[],cur:null,turn:0,mark:{},order:[],named:{},dated:{},won:null,prev:null});
-const save=()=>{store.set("game",G);tell()};
+let G, player=null, tvWin=null, tvSeen=0, placer=null;
+const clip={state:"load",heard:0,time:-1,moved:0,from:0,seen:0,endsAt:0,t:0,sought:false};   // state: load, ready, start, on, done, bad
+const freshCfg=()=>({teams:2,names:[1,2,3,4,5,6].map(n=>"Team "+n),goal:10,clip:20,tokens:false});
+const blank=cfg=>({phase:"setup",cfg:cfg||freshCfg(),teams:[],deck:[],out:[],cur:null,turn:0,heard:false,mark:{},order:[],named:{},tries:0,won:null});
+const save=()=>{store.set("game2",G);tell()};
 
-const song=()=>byId[G.cur], team=()=>G.teams[G.turn], together=()=>G.cfg.mode==="together";
+const song=()=>byId[G.cur], team=()=>G.teams[G.turn], alone=()=>G.teams.length===1, tokens=()=>G.cfg.tokens&&!alone();
 const lineOf=t=>t.line.map(id=>byId[id]);
 const inSong=()=>G.phase==="turn"||G.phase==="reveal";
-const clipLen=()=>G.cfg.clip+clip.extra;
-const chosen=()=>SONGS.filter(s=>G.cfg.kinds.includes(s.kind)&&G.cfg.eras.some(i=>s.year>=ERAS[i][1]&&s.year<=ERAS[i][2]));
-const needed=()=>(together()?1:G.cfg.teams.length)*G.cfg.goal+5;
 
 /* ---------- The rules ---------- */
 const fits=(line,s,y)=>(s===0||line[s-1].year<=y)&&(s===line.length||y<=line[s].year);
 const home=(line,y)=>{let i=0;while(i<line.length&&line[i].year<=y)i++;return i};
-function proves(i){const l=G.teams[i].level;return l==="regular"||!!G.named[i]&&(l==="pro"||!!G.dated[i])}
 function verdict(){ // who keeps this song: {right, to}
-  const line=lineOf(team()), y=song().year, right=fits(line,G.mark[G.turn],y);
-  if(right)return{right,to:proves(G.turn)?G.turn:null};
-  for(const i of G.order)if(fits(line,G.mark[i],y)&&proves(i))return{right,to:i};
-  return{right,to:null};
+  const line=lineOf(team()), y=song().year;
+  if(fits(line,G.mark[G.turn],y))return{right:true,to:G.turn};
+  const i=G.order.find(i=>fits(line,G.mark[i],y)); return{right:false,to:i??null};
 }
 function result(v){
-  if(v.to===G.turn)return together()?"That’s where it goes":`${team().name}: right, and it’s yours`;
-  if(v.to!=null)return`Stolen by ${G.teams[v.to].name}`;
-  return together()?"Not there. That costs a token":v.right?"Right spot, but not named, so nobody keeps it":"Wrong spot. Nobody keeps this one";
+  if(v.right)return"Right! You keep it.";
+  if(v.to!=null)return`${G.teams[v.to].name} steals it!`;
+  const line=lineOf(team()), y=song().year, s=home(line,y); return`Not quite. It goes ${between(line,s).toLowerCase()}.`;
 }
 function add(t,id){t.line=[...t.line,id].sort((a,b)=>byId[a].year-byId[b].year)}
-function draw(){ // next song: ones this device has not heard yet come first, and if the pile runs out the missed ones go back in
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function draw(){ // next song. Ones this device has not heard come first, and if the pile runs out the missed ones go back in
   if(!G.deck.length){G.deck=shuffle(G.out);G.out=[]}
   const id=G.deck.shift(); if(!id)return null;
   const p=(store.get("played")||[]).filter(x=>x!==id); p.push(id); store.set("played",p); return id;
 }
-const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 function begin(){
-  const c=G.cfg, played=new Set(store.get("played")||[]), ids=shuffle(chosen().map(s=>s.yt));
-  G.deck=[...ids.filter(i=>!played.has(i)),...(store.get("played")||[]).filter(i=>ids.includes(i))]; G.out=[]; G.won=null; G.prev=null;
-  const ts=together()?[{name:"Everyone",level:"regular"}]:c.teams;
-  G.teams=ts.map(t=>({name:t.name,level:t.level,tokens:together()?MOST:LEVELS[t.level].tokens,line:[]}));
-  for(const t of G.teams){const id=G.deck.shift();t.line=[id]}
+  const c=G.cfg, old=(store.get("played")||[]).filter(i=>byId[i]), ids=shuffle(SONGS.map(s=>s.yt));
+  G=blank(c); G.deck=[...ids.filter(i=>!old.includes(i)),...old];
+  G.teams=Array.from({length:c.teams},(_,i)=>({name:c.teams===1?"Everyone":c.names[i],tokens:2,line:[G.deck.shift()]}));
   const first=G.teams.map(t=>byId[t.line[0]].year); G.turn=first.indexOf(Math.min(...first));   // oldest song goes first
   nextSong();
 }
-function nextSong(){G.cur=draw();Object.assign(G,{phase:"turn",mark:{},order:[],named:{},dated:{}});placer=null;freshClip()}
-const snapshot=()=>{const{prev,cfg,...rest}=G;return JSON.stringify(rest)};
+function nextSong(){G.cur=draw();Object.assign(G,{phase:"turn",heard:false,mark:{},order:[],named:{}});placer=null}
 function settle(){ // the turn is over: move the song and the tokens, then see if anyone has finished
-  const was=snapshot(), v=verdict(), t=team();
+  const v=verdict(), t=team(); G.tries++;
   for(const i of G.order)G.teams[i].tokens--;
-  if(together()){if(v.to==null)t.tokens--}
-  else if(t.level==="regular"&&G.named[G.turn])t.tokens=Math.min(MOST,t.tokens+1);
+  if(tokens()&&G.named[G.turn])t.tokens=Math.min(MOST,t.tokens+1);
   if(v.to!=null)add(G.teams[v.to],G.cur);else G.out.push(G.cur);
-  G.prev=was; finishOr(()=>{G.turn=(G.turn+1)%G.teams.length;nextSong();if(!G.cur)G.phase="end"});
-}
-function finishOr(go){
-  const i=G.teams.findIndex(t=>t.line.length>=G.cfg.goal);
-  if(i>=0){G.won=i;G.phase="end"}else if(together()&&team().tokens<=0){G.won=null;G.phase="end"}else go();
+  const w=G.teams.findIndex(t=>t.line.length>=G.cfg.goal);
+  if(w>=0){G.won=w;G.phase="end";return}
+  G.turn=(G.turn+1)%G.teams.length; nextSong(); if(!G.cur)G.phase="end";
 }
 function ending(){
-  if(together())return G.won!=null?["Window finished",`Everyone placed ${G.cfg.goal} songs with ${count(G.teams[0].tokens,"token")} left.`]:["Out of tokens",`Everyone placed ${G.teams[0].line.length} of ${G.cfg.goal} songs.`];
-  return G.won!=null?[G.teams[G.won].name,"finished the window first"]:["No songs left","That was every song in the pile."];
+  if(G.won==null)return["No songs left","That was every song."];
+  return alone()?["You did it!",`${G.cfg.goal} songs in ${count(G.tries,"turn")}.`]:[`${G.teams[G.won].name} wins!`,`First to ${G.cfg.goal} songs.`];
 }
 
 /* ---------- What the TV is told ---------- */
 function pub(){
-  const show=t=>({name:t.name,tokens:t.tokens,line:lineOf(t).map(s=>({year:s.year,title:s.title}))});
   const p={at:Date.now(),phase:G.phase,goal:G.cfg.goal};
   if(G.phase==="setup")return{...p,teams:sample()};
-  p.teams=G.teams.map(show);
+  p.tokens=tokens(); p.teams=G.teams.map(t=>({name:t.name,tokens:t.tokens,line:lineOf(t).map(s=>({year:s.year,title:s.title}))}));
   if(G.phase==="end"){[p.head,p.sub]=ending();return p}
   const marks=[G.turn,...G.order].filter(i=>G.mark[i]!=null).map(i=>({slot:G.mark[i],name:G.teams[i].name,rival:i!==G.turn}));
-  Object.assign(p,{turn:G.turn,marks,len:clipLen(),playing:clip.on&&!clip.free,endsAt:clip.endsAt,heard:clip.done,rivals:rivals().length>0});
+  Object.assign(p,{turn:G.turn,marks,len:G.cfg.clip,playing:clip.state==="on",endsAt:clip.endsAt,heard:G.heard,rivals:rivals().length>0});
   if(G.phase==="reveal"){const s=song(),v=verdict();Object.assign(p,{playing:false,marks:v.right?[]:marks,year:s.year,title:s.title,artist:s.artist,to:v.to,result:result(v),at_:v.right?G.mark[G.turn]:home(lineOf(team()),s.year)})}
   return p;
 }
 function tell(){
   const p=pub(); store.set("tv",p); chan&&chan.postMessage({chorus:"tv",pub:p});
   try{tvWin&&!tvWin.closed&&tvWin.postMessage({chorus:"tv",pub:p},"*")}catch{}
-  if(room)TV.draw(inSong()?{...p,phase:"windows"}:p);
 }
 const tvUp=()=>Date.now()-tvSeen<7000;
-const rivals=()=>together()?[]:G.teams.map((_,i)=>i).filter(i=>i!==G.turn&&(G.teams[i].tokens>0));
+const rivals=()=>tokens()?G.teams.map((_,i)=>i).filter(i=>i!==G.turn&&G.teams[i].tokens>0):[];
 
-/* ---------- Views ---------- */
-function show(focus){
+/* ---------- Screens ---------- */
+function show(top=true){
   const s=inSong(); $("#song").hidden=!s; $("#song").classList.toggle("rev",G.phase==="reveal"); $("#view").hidden=s;
   ({setup:setupView,turn:turnView,reveal:revealView,end:endView})[G.phase]();
-  if(focus!==false){scrollTo(0,0);(s?$("#head h2"):$("#view h1,#view h2"))?.focus({preventScroll:true})}
-  tvButtons();
+  if(top){scrollTo(0,0);$(s?"#head h2":"#view h1,#view h2")?.focus({preventScroll:true})}
 }
-function sample(){ // the window on the setup page, part filled so people see what they are building
+function sample(){ // the windows on the start page, part filled so people see what they are building
   const pick=[[1968,1982,1993,1995,2001,2011,2020],[1977,1988,1999,2006],[1972,1991,2004,2013,2018],[1984,1997,2015],[1969,1986,2003,2016,2021,2023],[1995,2009]], g=G.cfg.goal;
-  const name=y=>SONGS.find(s=>s.year===y)?.title||"";
-  return (together()?[{name:"Everyone"}]:G.cfg.teams).map((t,i)=>({name:t.name,tokens:2,line:pick[i].slice(0,Math.ceil(pick[i].length*g/10)).map(y=>({year:y,title:name(y)}))}));
+  return pick.slice(0,G.cfg.teams).map((ys,i)=>({name:G.cfg.teams===1?"Everyone":G.cfg.names[i],tokens:2,line:ys.slice(0,Math.ceil(ys.length*g/10)).map(y=>({year:y,title:SONGS.find(s=>s.year===y)?.title||""}))}));
 }
-const radios=(name,list,now)=>list.map(([v,l])=>`<label><input type="radio" name="${name}" value="${v}" ${String(v)===String(now)?"checked":""}><span>${l}</span></label>`).join("");
-const checks=(name,list,on)=>list.map(([v,l])=>`<label><input type="checkbox" name="${name}" value="${v}" ${on.includes(v)?"checked":""}><span>${ico.tick}${esc(l)}</span></label>`).join("");
+const radios=(name,list,now)=>`<div class="seg">${list.map(([v,l])=>`<label><input type="radio" name="${name}" value="${v}" ${String(v)===String(now)?"checked":""}><span>${l}</span></label>`).join("")}</div>`;
 function setupView(){
-  const c=G.cfg, n=chosen().length, ok=n>=needed(), open=$("#view .opts")?.open;
+  const c=G.cfg, open=$("#view .opts")?.open;
   $("#view").innerHTML=`<div class="setup">
-    <header><h1 tabindex="-1">Chorus</h1><p class="tag">Hear a few seconds of a song, then place it in time.</p></header>
+    <header><h1 tabindex="-1">Chorus</h1><p class="tag">Guess when the song came out.</p></header>
     <figure class="preview" aria-hidden="true">${windowHTML(sample(),c.goal)}</figure>
     <form novalidate>
-      <fieldset class="group"><legend>How are you playing?</legend><div class="seg">${radios("mode",[["teams","In teams"],["together","All together"]],c.mode)}</div>${together()?`<p class="note">One timeline for the whole room. You start with five tokens, and every wrong spot costs one. Fill the window before they run out.</p>`:""}</fieldset>
-      ${together()?"":`<fieldset class="group"><legend>Teams</legend><ul class="teams">${c.teams.map((t,i)=>`<li>
-        <input data-team="${i}" value="${esc(t.name)}" maxlength="18" aria-label="Team ${i+1} name" autocomplete="off" autocapitalize="words" enterkeyhint="done" spellcheck="false">
-        ${c.teams.length>2?`<button class="icon-btn" type="button" data-do="drop" data-i="${i}" aria-label="Remove ${esc(t.name)}">${ico.x}</button>`:""}</li>`).join("")}</ul>
-        ${c.teams.length<6?`<button class="btn plain" type="button" data-do="add" style="margin-top:.4rem;margin-left:-.4rem">${ico.plus}Add a team</button>`:""}</fieldset>`}
-      <fieldset class="group"><legend>Who holds this screen?</legend><div class="seg tall">${radios("holder",[["host","<b>A host</b>Sees every answer and isn’t on a team."],["all","<b>Someone playing</b>Answers stay hidden. Turn the screen away while a song plays."]],c.holder)}</div></fieldset>
-      <fieldset class="group"><legend>Songs to win</legend><div class="seg">${radios("goal",GOALS.map(g=>[g,g]),c.goal)}</div></fieldset>
-      <details class="opts" ${open||!ok?"open":""}><summary>${ico.more}More options</summary><div>
-        <fieldset class="group"><legend>Seconds in each clip</legend><div class="seg">${radios("clip",CLIPS.map(s=>[s,s]),c.clip)}</div></fieldset>
-        <fieldset class="group"><legend>Kinds of songs</legend><div class="seg">${checks("kind",Object.entries(KINDS),c.kinds)}</div></fieldset>
-        <fieldset class="group"><legend>Years</legend><div class="seg">${checks("era",ERAS.map((e,i)=>[i,e[0]]),c.eras)}</div></fieldset>
-        ${together()?"":`<section class="group"><h2>A head start for some</h2><p class="note" style="margin-top:0">Give the music experts a harder game. Pro teams keep a song only if they also name it and the artist. Expert teams need the exact year too. They start with more tokens but can’t earn any.</p>
-          ${c.teams.map((t,i)=>`<div class="level" role="radiogroup" aria-label="Level for ${esc(t.name)}"><b data-name="${i}">${esc(t.name)}</b><div class="seg">${radios("level"+i,Object.entries(LEVELS).map(([k,l])=>[k,l.name]),t.level)}</div></div>`).join("")}</section>`}
+      <fieldset class="group"><legend>How many teams?</legend>${radios("teams",[1,2,3,4,5,6].map(n=>[n,n]),c.teams)}${c.teams===1?`<p class="note">Everyone plays together.</p>`:""}</fieldset>
+      <button class="btn main" type="submit">Start</button>
+      <ol class="how"><li>Play a clip of a song.</li><li>Say if it’s older or newer than the songs you have.</li><li>Right? You keep it. First to ${c.goal} wins.</li></ol>
+      <details class="opts" ${open?"open":""}><summary>${ico.more}Settings</summary><div>
+        <fieldset class="group"><legend>Songs to win</legend>${radios("goal",GOALS.map(g=>[g,g]),c.goal)}</fieldset>
+        <fieldset class="group"><legend>Seconds per clip</legend>${radios("clip",CLIPS.map(s=>[s,s]),c.clip)}</fieldset>
+        ${c.teams>1?`<fieldset class="group"><legend>Team names</legend><div class="names">${c.names.slice(0,c.teams).map((n,i)=>`<input data-team="${i}" value="${esc(n)}" maxlength="18" aria-label="Team ${i+1} name" autocomplete="off" autocapitalize="words" enterkeyhint="done" spellcheck="false">`).join("")}</div></fieldset>
+        <fieldset class="group"><legend>Tokens</legend>${radios("tokens",[["false","Off"],["true","On"]],c.tokens)}<p class="note">Name the song and the artist to earn one. Spend one to steal another team’s song, or to skip yours.</p></fieldset>`:""}
+        ${location.protocol==="file:"?"":`<p class="wide"><a href="./index.html" download="Chorus.html">Save a copy for another laptop</a></p>`}
       </div></details>
-      <div class="start"><button class="btn main" type="submit" ${ok?"":"disabled"}>Start the game</button><p class="note" style="margin:0">${ok?`${n} songs in the pile`:`Only ${count(n,"song")} picked, and this game needs ${needed()}. Add a kind or some years.`}</p></div>
-      <section class="how"><h2>How to play</h2><ol>
-        <li>Each team starts with one song on its timeline and two tokens.</li>
-        <li>On your turn, play the clip. Decide where the song goes: before, after or between the ones you have. Only the order matters, not the exact year.</li>
-        <li>Say the song and the artist out loud too. Get both and you earn a token, even if the spot is wrong.</li>
-        <li>Before the answer, any other team can spend a token to say where it really goes. If you’re wrong and they’re right, they take the song.</li>
-        <li>Right spot? The song becomes a pane in your window. The first team to fill its window wins.</li></ol>
-        <p class="note">A token also skips a song you don’t know, and three tokens buy a song outright. To show the game on a TV, plug a laptop into it, start the game, choose TV screen and drag that window over.</p>
-        ${location.protocol==="file:"?"":`<p><a class="btn" href="./index.html" download="Chorus.html">Save a copy of Chorus to this computer</a></p>`}
-      </section>
     </form></div>`;
 }
-const barHTML=()=>`<div class="bar"><button class="btn" type="button" data-do="tv">${ico.tv}<span>TV screen</span></button><button class="btn" type="button" data-do="room">Windows</button><button class="btn plain" type="button" data-do="reset" style="margin-left:auto">End game</button></div>`;
-function head(extra){
+function head(){
   const t=team();
-  $("#head").innerHTML=`<div style="flex-basis:100%">${barHTML()}</div><h2 tabindex="-1">${esc(t.name)}</h2><p>${t.line.length} of ${G.cfg.goal} songs&ensp;${tokHTML(t.tokens)}${extra||""}</p>`;
+  $("#head").innerHTML=`<h2 tabindex="-1">${esc(t.name)}</h2><p>${tokens()?tokHTML(t.tokens)+"&ensp;":""}${t.line.length} of ${G.cfg.goal} songs</p><button class="btn wide" type="button" data-do="tv">${ico.tv}<span>${tvUp()?"TV is on":"Show on a TV"}</span></button>`;
 }
+const foot=more=>`<div class="links foot">${more||""}<button class="link" type="button" data-do="reset">End game</button></div>`;
 function stripHTML(line,picking){ // the timeline: panes, with a spot to tap before, between and after
   const at=s=>{
-    const who=Object.keys(G.mark).map(Number).find(i=>G.mark[i]===s), mine=who===G.turn, by=placer??G.turn;
-    const lab=who!=null?`${between(line,s)}, ${G.teams[who].name}`:between(line,s);
-    return `<button type="button" class="slot ${who==null?"":mine?"mine":"rival"}" data-do="slot" data-s="${s}" aria-label="${esc(lab)}" ${who!=null&&who!==by?"disabled":""}>${who==null?svg("M12 6v12M6 12h12"):`<b>?</b><small>${together()?"Here":esc(G.teams[who].name)}</small>`}</button>`};
-  return `<div class="strip">${line.map((c,i)=>(picking?at(i):"")+paneHTML(c)).join("")}${picking?at(line.length):""}</div>`;
-}
-function linksHTML(){
-  const s=song(), q=encodeURIComponent(s.title.replace(/\s*\(.*\)/,"")+" "+s.artist);
-  return `<div class="small"><a href="${ytLink()}" target="_blank" rel="noopener">YouTube</a><a href="https://music.apple.com/us/search?term=${q}" target="_blank" rel="noopener">Apple Music</a><a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Spotify</a></div>`;
-}
-function tallyHTML(){
-  if(together())return"";
-  return `<section class="step"><h3>Teams</h3><ul class="tally">${G.teams.map((t,i)=>`<li class="${i===G.turn?"now":""}"><b>${esc(t.name)}</b>${t.level==="regular"?"":`<span>${LEVELS[t.level].name}</span>`}<span>${t.line.length} of ${G.cfg.goal}</span>${tokHTML(t.tokens)}${t.tokens>=TRADE?`<button class="btn" type="button" data-do="trade" data-i="${i}">Trade ${TRADE} tokens for a song</button>`:""}</li>`).join("")}</ul>${tradedMsg?`<p class="say" role="status">${esc(tradedMsg)}</p>`:""}</section>`;
+    const who=Object.keys(G.mark).map(Number).find(i=>G.mark[i]===s), mine=who===G.turn, by=placer??G.turn, edge=s===0||s===line.length;
+    const word=s===0?"Older":s===line.length?"Newer":svg("M12 6v12M6 12h12");
+    return `<button type="button" class="slot ${edge?"edge":""} ${who==null?"":mine?"mine":"rival"}" data-do="slot" data-s="${s}" aria-pressed="${who!=null}" aria-label="${esc(between(line,s)+(who!=null&&!mine?", "+G.teams[who].name:""))}" ${who!=null&&who!==by?"disabled":""}>${who!=null&&!mine?`<small>${esc(G.teams[who].name)}</small>`:mine&&!edge?svg("M5 12.500l4.500 4.500L19 7.500"):word}</button>`};
+  return `<div class="strip${line.length===1?" first":""}">${line.map((c,i)=>(picking?at(i):"")+paneHTML(c,c===song()?"lit":"")).join("")}${picking?at(line.length):""}</div>`;
 }
 function turnView(){
-  const t=team(), s=song(), line=lineOf(t), host=G.cfg.holder==="host", mine=G.mark[G.turn], riv=rivals();
+  const line=lineOf(team()), mine=G.mark[G.turn], riv=rivals();
   head();
-  $("#peek").innerHTML=host?`<div class="peek ${tint(s.year)}"><svg aria-hidden="true"><use href="#g-pane"/></svg><b>${s.year}</b><span>${esc(s.title)}<em>${esc(s.artist)}</em></span></div><p class="note" style="margin-top:.4rem">Only you should see this.</p>`:"";
-  $("#right").innerHTML=`
-    <section class="step"><h3>${placer!=null?`Where does ${esc(G.teams[placer].name)} say it goes?`:"Where does it go?"}</h3>${stripHTML(line,true)}
-      <p class="where" role="status">${mine==null?(together()?"Agree on a spot, then tap it.":"Tap the spot the team picks."):`${esc(between(line,mine))}${G.order.filter(i=>G.mark[i]!=null).map(i=>`. ${esc(G.teams[i].name)}: ${between(line,G.mark[i]).toLowerCase()}`).join("")}`}</p></section>
-    ${mine!=null&&riv.length?`<section class="step"><h3>Does anyone want to steal it?</h3><p class="note" style="margin:0">It costs a token. The quickest team to call it goes first.</p><div class="who">${riv.map(i=>`<button type="button" data-do="steal" data-i="${i}" aria-pressed="${placer===i||G.mark[i]!=null}">${esc(G.teams[i].name)}${tokHTML(G.teams[i].tokens)}</button>`).join("")}</div></section>`:""}
-    <div><div class="next"><button class="btn main" type="button" data-do="reveal" ${mine==null||placer!=null?"disabled":""}>Show the answer</button></div>
-      <p class="note">${together()?"Call out the song and the artist first, just for glory.":t.level==="regular"?"Have them say the song and the artist first. Both right earns a token.":t.level==="pro"?"Pro: they need to say the song and the artist to keep it.":"Expert: they need to say the song, the artist and the year to keep it."}</p></div>
-    <div class="small">${t.tokens>0&&!(together()&&t.tokens<2)?`<button type="button" data-do="skip">Skip this song for 1 token</button>`:""}<button type="button" data-do="swap">Video trouble? Swap it free</button>${G.prev?`<button type="button" data-do="undo">Undo the last turn</button>`:""}</div>
-    ${tallyHTML()}`;
-  paintPlay();
+  $("#right").innerHTML=!G.heard
+    ? `<section class="step"><h3>${alone()?"Your":"Their"} songs so far</h3>${stripHTML(line,false)}</section>${foot()}`
+    : `<section class="step"><h3>${placer!=null?`Where does ${esc(G.teams[placer].name)} say?`:line.length===1?`Older or newer than ${line[0].year}?`:"Where does it go?"}</h3>${stripHTML(line,true)}</section>
+      ${mine!=null&&riv.length?`<section class="step"><h3>Anyone stealing?</h3><div class="who">${riv.map(i=>`<button type="button" data-do="steal" data-i="${i}" aria-pressed="${placer===i||G.mark[i]!=null}">${esc(G.teams[i].name)}${tokHTML(G.teams[i].tokens)}</button>`).join("")}</div></section>`:""}
+      ${mine!=null&&placer==null?`<button class="btn main" type="button" data-do="reveal">Show the answer</button>`:""}${foot()}`;
+  paint();
 }
 function revealView(){
-  const t=team(), s=song(), line=lineOf(t), v=verdict(), names=i=>G.teams[i].name;
-  head(); $("#peek").innerHTML="";
-  const ask=i=>{const l=G.teams[i].level, b=(k,on,lab)=>`<button type="button" data-do="${k}" data-i="${i}" aria-pressed="${!!on}">${lab}</button>`;
-    return `<section class="step"><h3>${l==="regular"?`Did ${esc(names(i))} name it?`:`What did ${esc(names(i))} get?`}</h3><div class="who">${b("named",G.named[i],"Song and artist")}${l==="expert"?b("dated",G.dated[i],`The year, ${s.year}`):""}</div>
-      <p class="note" style="margin:0">${l==="regular"?(G.teams[i].tokens>=MOST?`They already hold ${MOST} tokens, the most a team can have.`:"Both right earns a token, wherever they placed it."):l==="pro"?"Pro teams keep the song only with both.":"Expert teams keep the song only with both."}</p></section>`};
-  const asked=together()?[]:[G.turn,...(v.right?[]:G.order.filter(i=>G.teams[i].level!=="regular"&&fits(line,G.mark[i],s.year)))];
-  const shown=[...line]; shown.splice(v.right?G.mark[G.turn]:home(line,s.year),0,s);
-  const end=G.teams.some((x,i)=>x.line.length+(v.to===i?1:0)>=G.cfg.goal)||(together()&&v.to==null&&t.tokens<=1);
-  $("#right").innerHTML=`<div class="big" role="status"><div class="yr">${s.year}</div><h3>${esc(s.title)}</h3><p class="by">${esc(s.artist)}</p></div>
-    <section class="step"><p class="verdict">${esc(result(v))}</p>${stripHTML(shown,false)}</section>
-    ${asked.map(ask).join("")}
-    <div class="next"><button class="btn main" type="button" data-do="settle">${end?"See who won":together()?"Next song":`Next: ${esc(names((G.turn+1)%G.teams.length))}`}</button><button class="btn" type="button" data-do="unreveal">Fix the placement</button></div>
-    ${linksHTML()}`;
-  if(end&&together())$('[data-do="settle"]').textContent="See how you did";
-  paintPlay();
+  const t=team(), s=song(), line=lineOf(t), v=verdict();
+  head();
+  const shown=[...line]; if(v.right)shown.splice(G.mark[G.turn],0,s);
+  const end=G.teams.some((x,i)=>x.line.length+(v.to===i?1:0)>=G.cfg.goal);
+  $("#right").innerHTML=`<div role="status" class="step"><p class="verdict ${v.to==null?"no":""}">${esc(result(v))}</p><div class="big"><div class="yr">${s.year}</div><h3>${esc(s.title)}</h3><p class="by">${esc(s.artist)}</p></div></div>
+    ${v.right?stripHTML(shown,false):""}
+    ${tokens()?`<div class="who"><button type="button" data-do="named" aria-pressed="${!!G.named[G.turn]}">${G.named[G.turn]?ico.tick:ico.plus}They named the song and artist</button></div>`:""}
+    <button class="btn main" type="button" data-do="settle">${end?"See who won":alone()?"Next song":`Next: ${esc(G.teams[(G.turn+1)%G.teams.length].name)}`}</button>
+    ${foot(`<button class="link" type="button" data-do="unreveal">Tapped the wrong spot?</button>`)}`;
+  if(end&&alone())$('[data-do="settle"]').textContent="Finish";
 }
 function endView(){
   const [a,b]=ending();
   $("#view").innerHTML=`<div class="end"><h2 tabindex="-1">${esc(a)}</h2><p>${esc(b)}</p>${windowHTML(G.teams.map(t=>({name:t.name,line:lineOf(t)})),G.cfg.goal)}
-    <div class="next"><button class="btn main" type="button" data-do="again">Play again</button><button class="btn" type="button" data-do="setup">Change the teams or songs</button>${G.prev?`<button class="btn" type="button" data-do="undo">Undo the last turn</button>`:""}</div></div>`;
+    <button class="btn main" type="button" data-do="again">Play again</button><button class="link" type="button" data-do="setup">Change the teams</button></div>`;
 }
 const ytLink=()=>`https://www.youtube.com/watch?v=${song().yt}&t=${Math.floor(song().clipStart)}s`;
-function tvButtons(){const b=document.querySelector('[data-do="tv"] span'); if(b)b.textContent=tvUp()?"TV is on":"TV screen"}
 
 /* ---------- The clip ---------- */
-const say=(t,warn)=>{const e=$("#say");e.innerHTML=t||"";e.classList.toggle("warn",!!warn)};
-const hush=()=>G.cfg.holder==="all"&&G.phase==="turn";   // the video shows the title, so a player holding the screen must not see it
-function paintPlay(){
-  const len=clipLen(), left=Math.max(0,len-clip.heard), b=$("#play"), rev=G.phase==="reveal", busy=clip.on||clip.wait||clip.soon;
-  b.classList.toggle("quiet",rev||(G.mark[G.turn]!=null&&!busy));
-  $("#play i").style.transform=`scaleX(${clip.on&&!clip.free?Math.min(1,clip.heard/len):0})`;
-  $("#play-ico").setAttribute("d",busy?"M6 6h12v12H6z":"M7 4.500v15l12.500-7.500z");
-  const t=clip.soon?`Starting in ${clip.soon}`:clip.wait?"Starting":clip.on?(clip.free?"Stop":`Stop, ${Math.ceil(left)} left`):clip.bad?`Open on YouTube at ${clock(song().clipStart)}`:rev?"Play the song":clip.done?"Play it again":`Play ${len} seconds`;
-  if($("#play-lab").textContent!==t)$("#play-lab").textContent=t;
-  const more=$('[data-do="longer"]'); more.hidden=rev; more.disabled=busy||clip.bad||len>=60;
-  $("#screen").classList.toggle("shy",hush()&&!clip.on&&!clip.wait);
-  $("#cover-big").textContent=clip.soon?"Turn this screen away":clip.done?"Now place it":"Ready?";
+const say=h=>{$("#say").innerHTML=h||""};
+function paint(){
+  const s=clip.state, b=$("#play"), going=s==="start"||s==="on";
+  $("#box").classList.toggle("show",going); $("#run").hidden=!going; $("#swap").hidden=going||(G.mark[G.turn]!=null&&s!=="bad");
+  $("#swap").textContent=tokens()&&s!=="bad"?"Skip this song for 1 token":"Try a different song"; if(tokens()&&s!=="bad"&&team().tokens<1)$("#swap").hidden=true;
+  $("#run").style.setProperty("--p",s==="on"?Math.min(1,clip.heard/G.cfg.clip).toFixed(3):0);
+  b.disabled=s==="load"; b.classList.toggle("again",G.heard&&s!=="load"&&s!=="bad");
+  const big=s==="load"?"Getting a song":s==="bad"?"Open on YouTube":G.heard?"Play again":"Play", small=s==="bad"?`It starts at ${clock(song().clipStart)}. Stop it after ${G.cfg.clip} seconds.`:s==="load"||G.heard?"":"The video shows the song, so turn the screen away.";
+  if($("#cover-big").textContent!==big)$("#cover-big").textContent=big; if($("#cover-small").textContent!==small)$("#cover-small").textContent=small;
 }
-function freshClip(){Object.assign(clip,{on:false,wait:false,soon:0,heard:0,extra:0,bad:false,done:false,free:false,time:-1,moved:0,asked:false});say("")}
-function cue(){
-  const s=song();
-  if(!player){player=(location.protocol==="file:"||window.__borrow?borrowedPlayer:directPlayer)($("#yt"),fromPlayer)}
-  player.cue(s.yt,s.clipStart);
+function cue(){ // get the next song ready in a new player
+  const t=++clip.t; Object.assign(clip,{state:"load",heard:0,time:-1,moved:0,sought:false}); say("");
+  player??=(location.protocol==="file:"?borrowedPlayer:directPlayer)($("#yt"),fromPlayer);
+  player.cue(song().yt,song().clipStart); paint();
+  setTimeout(()=>{if(clip.t===t&&clip.state==="load")broken("slow")},20000);
 }
-function startClip(){
-  if(clip.bad)return openOutside();
-  tradedMsg=""; clip.heard=0; clip.free=G.phase==="reveal"; clip.time=-1; clip.tapped=Date.now(); say("");
-  if(hush()){ // three seconds to turn the screen away
-    const t=clip.tapped; clip.soon=3; player.unlock(song().clipStart); paintPlay();
-    const down=()=>{if(clip.tapped!==t||!clip.soon)return;if(--clip.soon)setTimeout(down,1000);else go();paintPlay()}; setTimeout(down,1000);
-  } else go();
+function start(){
+  const t=++clip.t; Object.assign(clip,{state:"start",heard:0,time:-1,moved:0,sought:false}); say(""); paint();   // the video has to be on screen before it is asked to play
+  player.play(song().clipStart);
+  setTimeout(()=>{if(clip.t===t&&clip.state==="start")stuck()},6000);
 }
-function go(){
-  clip.wait=true; clip.asked=true; $("#screen").classList.remove("shy"); player.play(song().clipStart); paintPlay();
-  const t=clip.tapped;
-  setTimeout(()=>{if(clip.wait&&clip.tapped===t)say("Not playing yet? Tap the video itself. The clip will still stop on time.")},5000);
-  setTimeout(()=>{if(clip.wait&&clip.tapped===t&&!player.ready){clip.wait=false;cannot("slow")}},12000);
+function stop(){
+  if(clip.state!=="start"&&clip.state!=="on")return;
+  clip.t++; clip.state=clip.state==="on"?"done":"ready"; player.pause(); say(""); paint(); tell();
 }
-function stopClip(finished){
-  clip.on=clip.wait=clip.asked=false; clip.soon=0; clip.tapped=0; if(finished&&!clip.free)clip.done=true; player&&player.pause(); paintPlay(); tell();
+const help=w=>`${w}<div class="links"><button class="link" type="button" data-do="reload">Load it again</button><a class="link" href="${ytLink()}" target="_blank" rel="noopener" data-do="outside">Open on YouTube</a></div>`;
+const stuck=()=>say(help("Not playing? Tap the video."));
+function broken(why){
+  clip.t++; clip.state="bad"; clip.why=why; player&&player.clear(); paint();
+  say(why==="offline"||why==="slow"?"The video can’t load. Check your internet.":"YouTube won’t play this one here.");
 }
-function openOutside(){const w=window.open(ytLink(),"_blank");if(w){clip.done=true;say(`Opened on YouTube at ${clock(song().clipStart)}. Stop it yourself after ${clipLen()} seconds.`);tell()}
-  else say(`<a href="${ytLink()}" target="_blank" rel="noopener">Open it on YouTube at ${clock(song().clipStart)}</a> and stop it yourself after ${clipLen()} seconds.`,true)}
-function cannot(why){
-  const asked=clip.wait||clip.asked; clip.bad=true; clip.on=clip.wait=clip.asked=false; clip.soon=0;
-  say(why==="offline"?"The player can’t load. Check the internet connection, or open the song on YouTube.":"YouTube won’t play this one inside the page. It opens on YouTube at the right second instead, or you can swap the song.",true);
-  paintPlay(); if(asked)openOutside();
-}
+function started(){if(!G.heard){G.heard=true;save();turnView()}else tell()}
 function fromPlayer(m){
-  if(m.type==="fail")return inSong()&&cannot(m.why);
-  if(!inSong()){if(m.state===1&&player)player.pause();return}
-  if(m.type!=="tick"&&m.type!=="state")return;
-  if(clip.soon)return;
-  const now=performance.now();
-  if(m.type==="state"){ if((m.state===0||m.state===2)&&clip.on)stopClip(true); return; }
+  if(G.phase!=="turn")return;
+  const s=clip.state, now=performance.now();
+  if(m.type==="fail")return broken(m.why);
+  if(m.type==="ready"){if(s==="load"){clip.state="ready";paint()}return}
+  if(s!=="start"&&s!=="on"){if(m.state===1)player.pause();return}
+  if(m.type==="blocked")return stuck();
+  if(m.type==="state"){if((m.state===0||m.state===2)&&s==="on")stop();return}
+  if(m.type!=="tick")return;
   // The count follows the song itself, not the tap: an ad or a slow start never eats into the clip.
   const moving=m.state===1&&clip.time>=0&&m.time>clip.time&&m.time-clip.time<2;
-  if(m.time!==clip.time){ if(moving)clip.moved=now; clip.time=m.time; }
+  if(m.time!==clip.time){if(moving)clip.moved=now;clip.time=m.time}
   if(m.state===1&&now-clip.moved<700){
-    if(!clip.on){ // started by our button or by the video's own
-      if(!clip.wait&&!clip.asked){clip.heard=0;clip.free=G.phase==="reveal"}
-      clip.on=true;clip.wait=false;clip.from=now-clip.heard*1000-100;clip.endsAt=Date.now()+(clipLen()-clip.heard)*1000;say("");tell();
+    if(s==="start"){
+      if(Math.abs(m.time-song().clipStart)>4&&!clip.sought){clip.sought=true;clip.moved=0;player.seek(song().clipStart);return}
+      clip.state="on"; clip.from=now-100; clip.endsAt=Date.now()+G.cfg.clip*1000; say(""); started(); paint();
     }
     clip.heard=(now-clip.from)/1000;
-    if(!clip.free&&clip.heard>=clipLen()-.05){clip.heard=clipLen();return stopClip(true)}
-    paintPlay();
-  }else if(clip.on&&m.state===3){clip.from+=now-(clip.seen||now);clip.endsAt+=now-(clip.seen||now)}
+    if(clip.heard>=G.cfg.clip-.05)return stop();
+    $("#run").style.setProperty("--p",(clip.heard/G.cfg.clip).toFixed(3));
+  }else if(clip.state==="on"){
+    const gap=now-(clip.seen||now); clip.from+=gap; clip.endsAt+=gap;
+    if(now-clip.moved>5000&&!$("#say").innerHTML)stuck();
+  }
   clip.seen=now;
 }
 
 /* ---------- What each button does ---------- */
-const busy=()=>clip.on||clip.wait||clip.soon;
 const redo=sel=>{show(false);sel&&$(sel)?.focus({preventScroll:true})};
+const turnOn=()=>{save();show();if(G.phase==="turn")cue();else player&&player.clear()};
 const act={
-  add(){const c=G.cfg.teams;c.push({name:NAMES.find(n=>!c.some(t=>t.name===n))||"Team "+(c.length+1),level:"regular"});save();show(false);const i=document.querySelectorAll("[data-team]");i[i.length-1].focus();i[i.length-1].select()},
-  drop(b){G.cfg.teams.splice(+b.dataset.i,1);save();redo('[data-do="add"]')},
-  play(){busy()?stopClip(clip.on):startClip()},
-  longer(){clip.extra+=5;clip.done=false;clip.heard=0;paintPlay();tell();say(`This clip now runs ${clipLen()} seconds.`)},
+  play(){if(clip.state==="bad"){act.outside();window.open(ytLink(),"_blank","noopener")}else if(clip.state==="ready"||clip.state==="done")start()},
+  stop,
+  reload(){cue()},
+  outside(){G.heard=true;if(clip.state!=="bad"){clip.t++;clip.state="done";player.pause();say("")}save();turnView()},
+  swap(){if(tokens()&&clip.state!=="bad")team().tokens--;G.out.push(G.cur);nextSong();turnOn()},
   slot(b){
-    const s=+b.dataset.s, by=placer??G.turn; tradedMsg="";
+    const s=+b.dataset.s, by=placer??G.turn;
     if(G.mark[by]===s&&by!==G.turn){delete G.mark[by];G.order=G.order.filter(i=>i!==by)}
     else{G.mark[by]=s;if(by!==G.turn&&!G.order.includes(by))G.order.push(by)}
-    placer=null;save();redo(`[data-do=slot][data-s="${s}"]`);
+    placer=null;save();redo(`[data-do=slot][data-s="${s}"]`);$('[data-do="reveal"]')?.scrollIntoView({block:"nearest",behavior:"smooth"});
   },
   steal(b){const i=+b.dataset.i;
     if(placer===i)placer=null;else if(G.mark[i]!=null){delete G.mark[i];G.order=G.order.filter(x=>x!==i)}else placer=i;
     save();redo(`[data-do=steal][data-i="${i}"]`);if(placer!=null)$(".strip").scrollIntoView({block:"center",behavior:"smooth"})},
-  reveal(){if(G.mark[G.turn]==null)return;if(busy())stopClip();G.phase="reveal";save();show()},
-  unreveal(){if(busy())stopClip();G.phase="turn";G.named={};G.dated={};save();show()},
-  named(b){const i=+b.dataset.i;G.named[i]=!G.named[i];save();redo(`[data-do=named][data-i="${i}"]`)},
-  dated(b){const i=+b.dataset.i;G.dated[i]=!G.dated[i];save();redo(`[data-do=dated][data-i="${i}"]`)},
-  settle(){if(busy())stopClip();settle();save();show();if(G.phase==="turn")cue()},
-  skip(){if(busy())stopClip();const was=snapshot();team().tokens--;G.out.push(G.cur);G.prev=was;nextSong();save();show();cue()},
-  swap(){if(busy())stopClip();G.out.push(G.cur);nextSong();save();show();cue()},
-  trade(b){const was=snapshot(),t=G.teams[+b.dataset.i],id=draw();if(!id||t.tokens<TRADE)return;t.tokens-=TRADE;add(t,id);G.prev=was;
-    if(+b.dataset.i===G.turn){G.mark={};G.order=[];placer=null}
-    tradedMsg=`${t.name} bought ${byId[id].title}, ${byId[id].year}.`;finishOr(()=>{});if(G.phase==="end"&&busy())stopClip();save();show(G.phase==="end")},
-  undo(){if(!G.prev)return;if(busy())stopClip();const cfg=G.cfg,was=G.cur;G={...JSON.parse(G.prev),cfg,prev:null};placer=null;freshClip();save();show();if(inSong())cue()},
-  again(){begin();save();show();cue()},
-  setup(){G={...blank(),cfg:G.cfg};save();show()},
-  reset(b){if(b.dataset.sure){if(busy())stopClip();act.setup()}else{b.dataset.sure=1;b.textContent="Tap again to end it";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="End game"}},4000)}},
+  reveal(){if(G.mark[G.turn]==null)return;stop();G.phase="reveal";save();show()},
+  unreveal(){G.phase="turn";G.named={};save();show()},
+  named(){G.named[G.turn]=!G.named[G.turn];save();redo("[data-do=named]")},
+  settle(){settle();turnOn()},
+  again(){begin();turnOn()},
+  setup(){stop();player&&player.clear();G=blank(G.cfg);save();show()},
+  reset(b){if(b.dataset.sure)return act.setup();b.dataset.sure=1;b.textContent="Tap again to end it";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="End game"}},4000)},
   tv(){
     if(tvWin&&!tvWin.closed){tvWin.focus();return tell()}
     tvWin=window.open(location.href.split("#")[0]+"#audience","chorus-tv","popup,width=1280,height=720");
-    if(!tvWin)act.room(); else setTimeout(tell,600);
-  },
-  room(){room=true;TV.close=`<button class="icon-btn close" type="button" data-do="leave" aria-label="Back to the game">${ico.x}</button>`;TV.key="";TV.el.hidden=false;tell();TV.el.querySelector(".close").focus()},
-  leave(){room=false;TV.el.hidden=true;TV.key="";redo('[data-do="room"]')}
+    tvWin?setTimeout(tell,600):say("Your browser blocked the TV window. Allow pop-ups for this page, then try again.");
+  }
 };
 function valid(g){
-  const ok=id=>!!byId[id];
-  return g&&g.cfg&&Array.isArray(g.cfg.teams)&&g.cfg.teams.length>1&&g.cfg.teams.every(t=>LEVELS[t.level])&&Array.isArray(g.cfg.eras)&&Array.isArray(g.teams)&&g.teams.every(t=>t.line.every(ok))&&g.deck.every(ok)&&g.out.every(ok)&&(g.cur==null||ok(g.cur))&&(g.phase==="setup"||g.phase==="end"||ok(g.cur));
+  const ok=id=>!!byId[id], c=g.cfg;
+  return c.teams>=1&&c.teams<=6&&c.names.length===6&&c.names.every(n=>typeof n==="string")&&GOALS.includes(c.goal)&&CLIPS.includes(c.clip)&&g.teams.every(t=>t.line.length&&t.line.every(ok))&&g.deck.every(ok)&&g.out.every(ok)
+    &&g.mark&&g.named&&Array.isArray(g.order)&&(g.phase==="setup"||(g.teams.length===c.teams&&(g.phase==="end"||((g.phase==="turn"||g.phase==="reveal")&&ok(g.cur)&&!!g.teams[g.turn]))));
 }
 function runHost(){
-  const was=store.get("game"); G=blank(); try{if(valid(was))G=was}catch{}
+  G=blank(); try{const was=store.get("game2");if(valid(was))G=was}catch{}
   $("#host").hidden=false; stayAwake();
-  document.addEventListener("click",e=>{const b=e.target.closest("[data-do]");if(b&&!b.disabled&&act[b.dataset.do]){e.preventDefault();act[b.dataset.do](b)}});
-  document.addEventListener("submit",e=>{e.preventDefault();if(chosen().length<needed())return;G.cfg.teams.forEach((t,i)=>{t.name=t.name.trim()||"Team "+(i+1)});begin();save();show();cue()});
-  document.addEventListener("input",e=>{const i=e.target.dataset.team;if(i!=null){G.cfg.teams[+i].name=e.target.value;const n=$(`[data-name="${i}"]`);if(n)n.textContent=e.target.value;save()}});
-  document.addEventListener("change",e=>{const t=e.target;if(!t.name)return;const c=G.cfg,on=n=>[...document.querySelectorAll(`[name=${n}]:checked`)].map(x=>x.value);
-    if(t.name==="mode")c.mode=t.value;else if(t.name==="holder")c.holder=t.value;else if(t.name==="clip")c.clip=+t.value;else if(t.name==="goal")c.goal=+t.value;
-    else if(t.name==="kind")c.kinds=on("kind");else if(t.name==="era")c.eras=on("era").map(Number);else if(t.name.startsWith("level"))c.teams[+t.name.slice(5)].level=t.value;
-    save();redo(`[name=${t.name}][value="${t.value}"]`)});
+  document.addEventListener("click",e=>{const b=e.target.closest("[data-do]");if(b&&!b.disabled&&act[b.dataset.do]){if(!b.href)e.preventDefault();act[b.dataset.do](b)}});
+  document.addEventListener("submit",e=>{e.preventDefault();G.cfg.names=G.cfg.names.map((n,i)=>n.trim()||"Team "+(i+1));begin();turnOn()});
+  document.addEventListener("input",e=>{const i=e.target.dataset.team;if(i!=null){G.cfg.names[+i]=e.target.value;save()}});
+  document.addEventListener("change",e=>{const t=e.target,c=G.cfg;if(!t.name)return;
+    if(t.name==="tokens")c.tokens=t.value==="true";else c[t.name]=+t.value; save();redo(`[name=${t.name}][value="${t.value}"]`)});
   document.addEventListener("keydown",e=>{
-    if(e.target.matches("input[type=text],input:not([type])")){if(e.key==="Enter"){e.preventDefault();e.target.blur()}return}
-    if(room){if(e.key==="Escape")act.leave();return}
-    if(!inSong()||e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.target.matches("input:not([type=radio])")){if(e.key==="Enter"){e.preventDefault();e.target.blur()}return}
+    if(G.phase!=="turn"||e.metaKey||e.ctrlKey||e.altKey)return;
     if(e.key==="Escape"&&placer!=null){placer=null;redo()}
-    if(e.key===" "&&!e.target.closest?.("button,a,summary")){e.preventDefault();act.play()}
+    if(e.key===" "&&!e.target.closest?.("button,a,summary")){e.preventDefault();clip.state==="start"||clip.state==="on"?stop():clip.state!=="bad"&&act.play()}
   });
-  const heard=d=>{if(d&&d.chorus==="hello"){const was=tvUp();tvSeen=Date.now();if(!was)tvButtons();tell()}};
+  const heard=d=>{if(d&&d.chorus==="hello"){const was=tvUp();tvSeen=Date.now();if(!was){const b=$('[data-do="tv"] span');if(b)b.textContent="TV is on"}tell()}};
   if(chan)chan.onmessage=e=>heard(e.data);
   addEventListener("message",e=>{if(e.source&&e.source===tvWin)heard(e.data)});
-  show(false); tell(); if(inSong())cue();
-  window.__chorus={get G(){return G},set G(g){G=g},clip,SONGS,act,show,save,cue,verdict,pub,begin,chosen};
+  show(false); tell(); if(G.phase==="turn")cue();
+  window.__chorus={get G(){return G},set G(g){G=g},clip,SONGS,act,show,save,cue,verdict,pub,begin,settle};
 }
 if(MODE==="tv")runTV(); else if(MODE==="player")runPlayer(); else runHost();
 </script>
